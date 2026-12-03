@@ -251,7 +251,7 @@ const WHATSAPP_URL = `https://wa.me/2250716171717?text=${encodeURIComponent("Bon
 function BotAvatar({ size = 28 }: { size?: number }) {
   return (
     <div
-      className="rounded-full bg-white/80 backdrop-blur-md ring-1 ring-white/80 shadow-[0_2px_8px_rgba(10,46,20,0.12)] flex items-center justify-center flex-shrink-0 overflow-hidden"
+      className="rounded-full bg-white/80 backdrop-blur-md ring-1 ring-white/80 shadow-[0_2px_8px_rgba(0,72,36,0.12)] flex items-center justify-center flex-shrink-0 overflow-hidden"
       style={{ width: size, height: size }}
     >
       <Image src="/images/logo.png" alt="" width={size} height={size} className="object-contain p-[3px]" />
@@ -337,23 +337,23 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
       className="zh-panel-in fixed z-[10000] inset-3 top-[84px] sm:inset-auto sm:bottom-8 sm:right-[92px] sm:w-[390px] sm:h-[min(640px,calc(100vh-130px))] flex flex-col rounded-[28px] overflow-hidden isolate
         bg-white/45 backdrop-blur-2xl backdrop-saturate-150
         border border-white/60 ring-1 ring-black/5
-        shadow-[0_30px_80px_-20px_rgba(10,46,20,0.45),inset_0_1px_0_rgba(255,255,255,0.7)]"
+        shadow-[0_30px_80px_-20px_rgba(0,72,36,0.45),inset_0_1px_0_rgba(255,255,255,0.7)]"
     >
       {/* Reflets colorés derrière le verre */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#1e5d2e]/30 blur-3xl" />
+        <div className="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#006c36]/30 blur-3xl" />
         <div className="absolute top-1/3 -right-24 w-64 h-64 rounded-full bg-[#4ade80]/20 blur-3xl" />
-        <div className="absolute -bottom-20 left-10 w-64 h-64 rounded-full bg-[#1e5d2e]/20 blur-3xl" />
+        <div className="absolute -bottom-20 left-10 w-64 h-64 rounded-full bg-[#006c36]/20 blur-3xl" />
       </div>
 
       {/* En-tête */}
-      <div className="relative flex items-center gap-3 px-4 py-4 flex-shrink-0 bg-gradient-to-br from-[#0a2e14]/85 via-[#154522]/80 to-[#1e5d2e]/75 backdrop-blur-xl border-b border-white/15">
+      <div className="relative flex items-center gap-3 px-4 py-4 flex-shrink-0 bg-gradient-to-br from-[#006c36]/85 via-[#0a7a3e]/80 to-[#1d8a4c]/75 backdrop-blur-xl border-b border-white/15">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
         <div className="relative">
           <div className="rounded-full p-[2px] bg-gradient-to-br from-white/80 to-white/20">
             <BotAvatar size={42} />
           </div>
-          <span className="absolute bottom-0.5 right-0.5 w-3 h-3 rounded-full bg-[#4ade80] ring-2 ring-[#154522] shadow-[0_0_8px_#4ade80]" />
+          <span className="absolute bottom-0.5 right-0.5 w-3 h-3 rounded-full bg-[#4ade80] ring-2 ring-[#005a2d] shadow-[0_0_8px_#4ade80]" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-white font-bold text-[15px] leading-tight">Assistant Zoh-Henan</p>
@@ -379,7 +379,7 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
       {/* Messages */}
       <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-3">
         <div className="flex justify-center">
-          <span className="text-[10.5px] font-semibold uppercase tracking-[2px] text-[#1e5d2e]/70 bg-white/50 backdrop-blur-md border border-white/60 rounded-full px-3 py-1">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[2px] text-[#006c36]/70 bg-white/50 backdrop-blur-md border border-white/60 rounded-full px-3 py-1">
             Aujourd&apos;hui
           </span>
         </div>
@@ -393,8 +393,8 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
               <div
                 className={`max-w-[82%] px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-line ${
                   msg.from === "bot"
-                    ? "bg-white/70 backdrop-blur-xl text-gray-700 rounded-2xl rounded-bl-md border border-white/80 shadow-[0_4px_16px_-6px_rgba(10,46,20,0.15)]"
-                    : "bg-gradient-to-br from-[#1e5d2e] to-[#2b7a40] text-white rounded-2xl rounded-br-md font-medium shadow-[0_6px_18px_-6px_rgba(30,93,46,0.6)] border border-white/10"
+                    ? "bg-white/70 backdrop-blur-xl text-gray-700 rounded-2xl rounded-bl-md border border-white/80 shadow-[0_4px_16px_-6px_rgba(0,72,36,0.15)]"
+                    : "bg-gradient-to-br from-[#006c36] to-[#0a8043] text-white rounded-2xl rounded-br-md font-medium shadow-[0_6px_18px_-6px_rgba(0,108,54,0.6)] border border-white/10"
                 }`}
               >
                 {msg.from === "bot" ? formatText(msg.text) : msg.text}
@@ -406,9 +406,9 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
         {isTyping && (
           <div className="zh-msg-in flex items-end gap-2">
             <BotAvatar />
-            <div className="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl rounded-bl-md px-4 py-3 shadow-[0_4px_16px_-6px_rgba(10,46,20,0.15)] flex gap-1 items-center">
+            <div className="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl rounded-bl-md px-4 py-3 shadow-[0_4px_16px_-6px_rgba(0,72,36,0.15)] flex gap-1 items-center">
               {[0, 150, 300].map((d) => (
-                <span key={d} className="w-1.5 h-1.5 bg-[#1e5d2e]/60 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />
+                <span key={d} className="w-1.5 h-1.5 bg-[#006c36]/60 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />
               ))}
             </div>
           </div>
@@ -420,7 +420,7 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
               <button
                 key={opt.value}
                 onClick={() => handleOption(opt)}
-                className="text-left text-[12.5px] font-medium text-[#1e5d2e] bg-white/55 backdrop-blur-md border border-white/80 rounded-full px-3.5 py-2 shadow-[0_2px_10px_-4px_rgba(10,46,20,0.2)] hover:bg-[#1e5d2e] hover:text-white hover:border-[#1e5d2e] hover:-translate-y-px transition-all duration-150"
+                className="text-left text-[12.5px] font-medium text-[#006c36] bg-white/55 backdrop-blur-md border border-white/80 rounded-full px-3.5 py-2 shadow-[0_2px_10px_-4px_rgba(0,72,36,0.2)] hover:bg-[#006c36] hover:text-white hover:border-[#006c36] hover:-translate-y-px transition-all duration-150"
               >
                 {opt.label}
               </button>
@@ -434,7 +434,7 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
       <div className="flex-shrink-0 px-3 pt-3 pb-3 space-y-2.5 bg-white/35 backdrop-blur-xl border-t border-white/60">
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md border border-white/90 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] pl-4 pr-1.5 py-1.5 focus-within:ring-2 focus-within:ring-[#1e5d2e]/25"
+          className="flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md border border-white/90 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] pl-4 pr-1.5 py-1.5 focus-within:ring-2 focus-within:ring-[#006c36]/25"
         >
           <input
             value={input}
@@ -447,7 +447,7 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
             type="submit"
             disabled={!input.trim()}
             aria-label="Envoyer"
-            className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1e5d2e] to-[#2b7a40] text-white flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(30,93,46,0.7)] disabled:opacity-40 transition-opacity"
+            className="w-8 h-8 rounded-full bg-gradient-to-br from-[#006c36] to-[#0a8043] text-white flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(0,108,54,0.7)] disabled:opacity-40 transition-opacity"
           >
             <Send size={14} />
           </button>
@@ -467,7 +467,7 @@ export default function ChatBot({ open, onClose }: { open: boolean; onClose: () 
           </a>
           <a
             href={`tel:${PHONE}`}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-white/60 hover:bg-white/80 backdrop-blur-md border border-white/90 text-[#1e5d2e] text-[12.5px] font-semibold py-2 transition-colors"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-white/60 hover:bg-white/80 backdrop-blur-md border border-white/90 text-[#006c36] text-[12.5px] font-semibold py-2 transition-colors"
           >
             <Phone size={14} />
             Appeler

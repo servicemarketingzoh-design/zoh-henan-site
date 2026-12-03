@@ -68,7 +68,7 @@ export default function FloatingButtons() {
               <X size={14} />
             </button>
             <p className="text-[13px] font-semibold text-gray-900 pr-4">Bonjour 👋</p>
-            <button onClick={() => toggle("chat")} className="text-left text-[12.5px] text-gray-500 leading-snug mt-0.5 hover:text-[#1e5d2e]">
+            <button onClick={() => toggle("chat")} className="text-left text-[12.5px] text-gray-500 leading-snug mt-0.5 hover:text-[#006c36]">
               Une question sur nos villas ? Notre assistant vous répond tout de suite.
             </button>
           </div>
@@ -80,7 +80,7 @@ export default function FloatingButtons() {
           title="Assistant ZOH-HENAN"
           aria-label={panel === "chat" ? "Fermer le chat" : "Ouvrir le chat"}
           aria-expanded={panel === "chat"}
-          className={`${buttonBase} shadow-[0_8px_24px_rgba(30,93,46,0.45)] ${panel === "chat" ? "bg-[#0a2e14]" : "bg-[#1e5d2e]"}`}
+          className={`${buttonBase} shadow-[0_8px_24px_rgba(0,108,54,0.45)] ${panel === "chat" ? "bg-[#004824]" : "bg-[#006c36]"}`}
         >
           {panel === "chat" ? <X size={20} /> : <MessageCircle size={22} />}
           {panel !== "chat" && (
@@ -94,7 +94,7 @@ export default function FloatingButtons() {
           title="FAQ"
           aria-label={panel === "faq" ? "Fermer la FAQ" : "Aide et FAQ"}
           aria-expanded={panel === "faq"}
-          className={`${buttonBase} shadow-[0_4px_16px_rgba(30,93,46,0.4)] ${panel === "faq" ? "bg-[#0a2e14]" : "bg-[#1e5d2e]"}`}
+          className={`${buttonBase} shadow-[0_4px_16px_rgba(0,108,54,0.4)] ${panel === "faq" ? "bg-[#004824]" : "bg-[#006c36]"}`}
         >
           {panel === "faq" ? <X size={20} /> : <HelpCircle size={22} />}
         </button>
@@ -104,7 +104,7 @@ export default function FloatingButtons() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           title="Remonter en haut"
           aria-label="Remonter en haut"
-          className={`${buttonBase} bg-[#1e5d2e] hover:bg-[#163f20] shadow-[0_4px_16px_rgba(18,154,57,0.5)] ${
+          className={`${buttonBase} bg-[#006c36] hover:bg-[#004824] shadow-[0_4px_16px_rgba(0,108,54,0.5)] ${
             showScrollTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 scale-75 pointer-events-none"
           }`}
         >

@@ -206,18 +206,18 @@ function MembreModal({ membre, onClose }: { membre: Membre; onClose: () => void 
         </button>
 
         {/* Header */}
-        <div className="bg-gradient-to-br from-[#0a2e14] to-[#1a5c2a] px-8 pt-8 pb-10 rounded-t-3xl sm:rounded-t-2xl text-white">
+        <div className="bg-gradient-to-br from-[#004824] to-[#006c36] px-8 pt-8 pb-10 rounded-t-3xl sm:rounded-t-2xl text-white">
           <div className="flex items-center gap-5">
             <div className="w-20 h-20 rounded-full bg-white/20 border-4 border-white/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
               {membre.photo
                 ? <Image src={membre.photo} alt={membre.nom} width={80} height={80} quality={90} className="object-cover object-top w-full h-full" />
-                : <span className="text-2xl font-black text-white/70" style={{ fontFamily: "var(--font-playfair)" }}>
+                : <span className="text-2xl font-semibold text-white/70" style={{ fontFamily: "var(--font-heading)" }}>
                     <Initiales nom={membre.nom} />
                   </span>
               }
             </div>
             <div>
-              <h2 className="text-xl font-black leading-tight mb-1" style={{ fontFamily: "var(--font-playfair)" }}>{membre.nom}</h2>
+              <h2 className="text-xl font-semibold leading-tight mb-1" style={{ fontFamily: "var(--font-heading)" }}>{membre.nom}</h2>
               <p className="text-[#7ddc9e] text-sm font-semibold">{membre.titre}</p>
             </div>
           </div>
@@ -226,7 +226,7 @@ function MembreModal({ membre, onClose }: { membre: Membre; onClose: () => void 
         {/* Corps */}
         <div className="px-7 py-6 space-y-6">
           {/* Bio */}
-          <p className="text-gray-600 text-sm leading-relaxed italic border-l-2 border-[#1e5d2e]/30 pl-4">
+          <p className="text-gray-600 text-sm leading-relaxed italic border-l-2 border-[#006c36]/30 pl-4">
             {membre.bio}
           </p>
 
@@ -234,8 +234,8 @@ function MembreModal({ membre, onClose }: { membre: Membre; onClose: () => void 
           {membre.formation && (
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <GraduationCap size={15} className="text-[#1e5d2e]" />
-                <span className="text-xs font-semibold tracking-[3px] uppercase text-[#1e5d2e]">Formation</span>
+                <GraduationCap size={15} className="text-[#006c36]" />
+                <span className="text-xs font-semibold tracking-[3px] uppercase text-[#006c36]">Formation</span>
               </div>
               <p className="text-gray-600 text-sm leading-relaxed">{membre.formation}</p>
             </div>
@@ -244,13 +244,13 @@ function MembreModal({ membre, onClose }: { membre: Membre; onClose: () => void 
           {/* Expérience */}
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <Briefcase size={15} className="text-[#1e5d2e]" />
-              <span className="text-xs font-semibold tracking-[3px] uppercase text-[#1e5d2e]">Parcours & Expériences</span>
+              <Briefcase size={15} className="text-[#006c36]" />
+              <span className="text-xs font-semibold tracking-[3px] uppercase text-[#006c36]">Parcours & Expériences</span>
             </div>
             <ul className="space-y-3">
               {membre.experience.map((exp, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <ChevronRight size={14} className="text-[#1e5d2e] mt-0.5 flex-shrink-0" />
+                  <ChevronRight size={14} className="text-[#006c36] mt-0.5 flex-shrink-0" />
                   <span className="text-gray-600 text-sm leading-relaxed">{exp}</span>
                 </li>
               ))}
@@ -266,28 +266,28 @@ function MembreCard({ membre, onClick }: { membre: Membre; onClick: () => void }
   return (
     <button
       onClick={onClick}
-      className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-[#1e5d2e]/30 transition-all duration-300 text-left w-full cursor-pointer"
+      className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-[#006c36]/30 transition-all duration-300 text-left w-full cursor-pointer"
     >
       {/* Avatar */}
       <div className="aspect-[4/3] bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center relative overflow-hidden">
         {membre.photo
           ? <Image src={membre.photo} alt={membre.nom} fill quality={90} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-          : <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#1e5d2e]/20 to-[#1e5d2e]/10 flex items-center justify-center">
-              <span className="text-2xl font-black text-[#1e5d2e]/60" style={{ fontFamily: "var(--font-playfair)" }}>
+          : <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#006c36]/20 to-[#006c36]/10 flex items-center justify-center">
+              <span className="text-2xl font-semibold text-[#006c36]/60" style={{ fontFamily: "var(--font-heading)" }}>
                 <Initiales nom={membre.nom} />
               </span>
             </div>
         }
-        <div className="absolute inset-0 bg-[#1e5d2e]/0 group-hover:bg-[#1e5d2e]/10 transition-colors duration-300 flex items-end justify-center pb-3">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-[#1e5d2e] text-xs font-bold px-3 py-1.5 rounded-full shadow">
+        <div className="absolute inset-0 bg-[#006c36]/0 group-hover:bg-[#006c36]/10 transition-colors duration-300 flex items-end justify-center pb-3">
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-[#006c36] text-xs font-bold px-3 py-1.5 rounded-full shadow">
             Voir le profil →
           </span>
         </div>
       </div>
       {/* Infos */}
       <div className="p-4">
-        <h3 className="text-gray-900 font-bold text-sm leading-tight mb-1" style={{ fontFamily: "var(--font-playfair)" }}>{membre.nom}</h3>
-        <p className="text-[#1e5d2e] text-xs font-semibold leading-tight">{membre.titre}</p>
+        <h3 className="text-gray-900 font-bold text-sm leading-tight mb-1" style={{ fontFamily: "var(--font-heading)" }}>{membre.nom}</h3>
+        <p className="text-[#006c36] text-xs font-semibold leading-tight">{membre.titre}</p>
       </div>
     </button>
   );
@@ -305,18 +305,16 @@ export default function EquipesPage() {
       <main className="min-h-screen pt-[70px]">
 
         {/* ── HERO ─────────────────────────────────────────────────── */}
-        <section className="relative bg-[#0a2e14] py-28 px-6 sm:px-12 overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.05]"
-            style={{ backgroundImage: "repeating-linear-gradient(0deg,white 0,white 1px,transparent 0,transparent 60px),repeating-linear-gradient(90deg,white 0,white 1px,transparent 0,transparent 60px)" }} />
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#1e5d2e]" />
+        <section className="relative bg-[#f4f8f5] py-28 px-6 sm:px-12 overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#006c36]" />
           <div className="relative max-w-4xl mx-auto">
-            <p className="text-[#1e5d2e] text-xs font-semibold tracking-[5px] uppercase mb-5">L'équipe ZOH-HENAN</p>
-            <h1 className="text-white font-black leading-tight mb-6"
-              style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(34px,5.5vw,64px)" }}>
+            <p className="text-[#006c36] text-xs font-semibold tracking-[5px] uppercase mb-5">L'équipe ZOH-HENAN</p>
+            <h1 className="text-gray-900 font-semibold leading-tight mb-6"
+              style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(34px,5.5vw,64px)" }}>
               Nos Équipes
             </h1>
-            <div className="w-14 h-[3px] bg-[#1e5d2e] rounded mb-8" />
-            <p className="text-white/75 text-lg leading-relaxed max-w-2xl">
+            <div className="w-14 h-[3px] bg-[#006c36] rounded mb-8" />
+            <p className="text-gray-500 text-lg leading-relaxed max-w-2xl">
               Des professionnels engagés, réunis autour d'une même vision : offrir un immobilier de qualité, transparent et accessible aux Ivoiriens.
             </p>
           </div>
@@ -330,11 +328,11 @@ export default function EquipesPage() {
               <div className="max-w-6xl mx-auto">
                 <div className="mb-12">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-8 h-[3px] bg-[#1e5d2e] rounded" />
-                    <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase">{groupe.label}</p>
+                    <div className="w-8 h-[3px] bg-[#006c36] rounded" />
+                    <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase">{groupe.label}</p>
                   </div>
-                  <h2 className="text-gray-900 font-black mb-2"
-                    style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(22px,3vw,34px)" }}>
+                  <h2 className="text-gray-900 font-semibold mb-2"
+                    style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(22px,3vw,34px)" }}>
                     {groupe.label}
                   </h2>
                   <p className="text-gray-400 text-sm">{groupe.subtitle}</p>

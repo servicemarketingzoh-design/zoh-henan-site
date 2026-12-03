@@ -33,12 +33,12 @@ export default async function AdminNewsPage({
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between mb-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[3px] text-[#1e5d2e] mb-2">Administration ZOH-HENAN</p>
-            <h1 className="text-3xl font-black text-gray-900" style={{ fontFamily: "var(--font-playfair)" }}>Actualités</h1>
+            <p className="text-xs font-bold uppercase tracking-[3px] text-[#006c36] mb-2">Administration ZOH-HENAN</p>
+            <h1 className="text-3xl font-semibold text-gray-900" style={{ fontFamily: "var(--font-heading)" }}>Actualités</h1>
             <p className="mt-2 text-sm text-gray-500">Ajoutez, modifiez, publiez ou supprimez toutes les actualités du site.</p>
           </div>
           <div className="flex gap-3">
-            <Link href={`/${locale}/admin/actualites/new`} className="inline-flex items-center gap-2 rounded-xl bg-[#1e5d2e] px-5 py-3 text-sm font-bold text-white hover:bg-[#174923]"><FilePlus2 size={17} />Nouvelle actualité</Link>
+            <Link href={`/${locale}/admin/actualites/new`} className="inline-flex items-center gap-2 rounded-xl bg-[#006c36] px-5 py-3 text-sm font-bold text-white hover:bg-[#004824]"><FilePlus2 size={17} />Nouvelle actualité</Link>
             <form action={logout}>
               <input type="hidden" name="locale" value={locale} />
               <button className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-100"><LogOut size={16} />Quitter</button>
@@ -59,7 +59,7 @@ export default async function AdminNewsPage({
                   <div>
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                       <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase ${article.status === "published" ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>{article.status === "published" ? "Publié" : "Brouillon"}</span>
-                      <span className="text-xs font-semibold text-[#1e5d2e]">{article.category}</span>
+                      <span className="text-xs font-semibold text-[#006c36]">{article.category}</span>
                     </div>
                     <h2 className="font-bold text-gray-900">{article.title}</h2>
                     <p className="mt-1 text-xs text-gray-400">/{article.slug}</p>
@@ -70,7 +70,7 @@ export default async function AdminNewsPage({
                       {article.status === "published" && (
                         <Link href={`/${locale}/actualites/${article.slug}`} target="_blank" className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-600 hover:bg-gray-50"><ExternalLink size={14} />Voir</Link>
                       )}
-                      <Link href={`/${locale}/admin/actualites/${article.id}/edit`} className="inline-flex items-center gap-1 rounded-lg border border-[#1e5d2e]/30 px-3 py-2 text-xs font-bold text-[#1e5d2e] hover:bg-green-50"><Pencil size={14} />Modifier</Link>
+                      <Link href={`/${locale}/admin/actualites/${article.id}/edit`} className="inline-flex items-center gap-1 rounded-lg border border-[#006c36]/30 px-3 py-2 text-xs font-bold text-[#006c36] hover:bg-green-50"><Pencil size={14} />Modifier</Link>
                       <DeleteArticleButton id={article.id} locale={locale} title={article.title} />
                     </div>
                   </div>

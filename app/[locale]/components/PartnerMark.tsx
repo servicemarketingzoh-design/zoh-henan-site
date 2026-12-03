@@ -14,11 +14,11 @@ export default function PartnerMark({ partner, size = "lg" }: { partner: Partner
     );
   }
   return (
-    <div className={`${box} flex items-center justify-center bg-[#1e5d2e]/10 border border-[#1e5d2e]/15`}>
+    <div className={`${box} flex items-center justify-center bg-[#006c36]/10 border border-[#006c36]/15`}>
       {partner.categorie === "Institution" ? (
-        <Landmark size={size === "lg" ? 30 : 24} strokeWidth={1.5} className="text-[#1e5d2e]" />
+        <Landmark size={size === "lg" ? 30 : 24} strokeWidth={1.5} className="text-[#006c36]" />
       ) : (
-        <span className={`font-black tracking-wider text-[#1e5d2e] ${size === "lg" ? "text-lg" : "text-base"}`}>{partner.sigle}</span>
+        <span className={`font-semibold tracking-wider text-[#006c36] ${size === "lg" ? "text-lg" : "text-base"}`}>{partner.sigle}</span>
       )}
     </div>
   );

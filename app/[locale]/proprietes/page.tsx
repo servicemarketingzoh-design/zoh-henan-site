@@ -13,7 +13,7 @@ const projets = [
     nom: "Cité Prestige",
     lieu: "Bingerville, Abidjan",
     statut: "En cours",
-    statutColor: "#1e5d2e",
+    statutColor: "#006c36",
     villas: "619 villas",
     hectares: "31 hectares",
     types: "3P · 4P · 5P · 6P",
@@ -53,14 +53,14 @@ export default function ProprietesPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#1e5d2e]" />
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#006c36]" />
           <div className="relative max-w-4xl mx-auto">
-            <p className="text-[#1e5d2e] text-xs font-semibold tracking-[5px] uppercase mb-5">Notre portefeuille</p>
-            <h1 className="text-white font-black leading-tight mb-6"
-              style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(34px,5.5vw,64px)" }}>
+            <p className="text-[#006c36] text-xs font-semibold tracking-[5px] uppercase mb-5">Notre portefeuille</p>
+            <h1 className="text-white font-semibold leading-tight mb-6"
+              style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(34px,5.5vw,64px)" }}>
               Nos Propriétés
             </h1>
-            <div className="w-14 h-[3px] bg-[#1e5d2e] rounded mb-8" />
+            <div className="w-14 h-[3px] bg-[#006c36] rounded mb-8" />
             <p className="text-white/75 text-lg leading-relaxed max-w-2xl">
               Découvrez nos programmes immobiliers résidentiels — des villas de qualité dans des cadres de vie exceptionnels, avec tous les titres de propriété garantis.
             </p>
@@ -71,12 +71,12 @@ export default function ProprietesPage() {
         <section className="py-24 px-6 sm:px-12 lg:px-20 bg-white">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Nos programmes</p>
-              <h2 className="text-gray-900 font-black"
-                style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(26px,4vw,42px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Nos programmes</p>
+              <h2 className="text-gray-900 font-semibold"
+                style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,4vw,42px)" }}>
                 Choisissez votre projet
               </h2>
-              <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mx-auto mt-4" />
+              <div className="w-10 h-[3px] bg-[#006c36] rounded mx-auto mt-4" />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -106,11 +106,11 @@ export default function ProprietesPage() {
                     {/* Infos en bas */}
                     <div className="absolute bottom-0 left-0 right-0 p-7">
                       <div className="flex items-center gap-2 mb-2">
-                        <MapPin size={13} className="text-[#1e5d2e]" />
+                        <MapPin size={13} className="text-[#006c36]" />
                         <span className="text-white/70 text-xs">{p.lieu}</span>
                       </div>
-                      <h3 className="text-white font-black text-2xl mb-2"
-                        style={{ fontFamily: "var(--font-playfair)" }}>{p.nom}</h3>
+                      <h3 className="text-white font-semibold text-2xl mb-2"
+                        style={{ fontFamily: "var(--font-heading)" }}>{p.nom}</h3>
                       <p className="text-white/70 text-sm leading-relaxed mb-5 max-w-sm">{p.desc}</p>
 
                       {/* Stats */}
@@ -121,7 +121,7 @@ export default function ProprietesPage() {
                           { val: p.types, label: "Types" },
                         ].map((s) => s.val !== "—" && (
                           <div key={s.label} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-4 py-2 text-center">
-                            <div className="text-white font-black text-sm">{s.val}</div>
+                            <div className="text-white font-semibold text-sm">{s.val}</div>
                             <div className="text-white/50 text-[10px] uppercase tracking-wider">{s.label}</div>
                           </div>
                         ))}
@@ -130,7 +130,7 @@ export default function ProprietesPage() {
                       {/* CTA */}
                       {p.actif ? (
                         <Link href={`/proprietes/${p.slug}`}
-                          className="inline-flex items-center gap-2 bg-[#1e5d2e] hover:bg-[#163f20] text-white font-bold px-6 py-3 rounded-xl text-sm transition-all duration-200 group-hover:gap-3">
+                          className="inline-flex items-center gap-2 bg-[#006c36] hover:bg-[#004824] text-white font-bold px-6 py-3 rounded-xl text-sm transition-all duration-200 group-hover:gap-3">
                           Voir les villas
                           <ArrowRight size={16} />
                         </Link>
@@ -159,8 +159,8 @@ export default function ProprietesPage() {
               { val: "2017", label: "Fondée en" },
             ].map((s) => (
               <div key={s.label} className="bg-white rounded-xl p-6 border border-gray-100">
-                <div className="text-[#1e5d2e] font-black text-3xl mb-2" style={{ fontFamily: "var(--font-playfair)" }}>{s.val}</div>
-                <div className="w-6 h-[2px] bg-[#1e5d2e]/30 rounded mx-auto mb-2" />
+                <div className="text-[#006c36] font-semibold text-3xl mb-2" style={{ fontFamily: "var(--font-heading)" }}>{s.val}</div>
+                <div className="w-6 h-[2px] bg-[#006c36]/30 rounded mx-auto mb-2" />
                 <div className="text-gray-500 text-sm font-semibold uppercase tracking-wider">{s.label}</div>
               </div>
             ))}

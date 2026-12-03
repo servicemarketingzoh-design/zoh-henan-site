@@ -64,20 +64,21 @@ export default function HeroSlider() {
       {/* CONTENT */}
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pt-[70px]">
         <h1
-          className="font-serif text-white font-black leading-tight max-w-3xl mb-4"
+          className="text-white font-medium leading-[1.1] max-w-3xl mb-6"
           style={{
-            fontSize: "clamp(18px, 3vw, 42px)",
+            fontFamily: "var(--font-heading)",
+            fontSize: "clamp(32px, 4.6vw, 64px)",
             textShadow: "0 4px 30px rgba(0,0,0,0.4)",
           }}
         >
           <span
-            className="block font-sans font-semibold uppercase tracking-widest text-white/90 mb-2"
-            style={{ fontSize: "clamp(11px, 1.2vw, 15px)" }}
+            className="block font-medium uppercase tracking-[0.3em] text-white/85 mb-6"
+            style={{ fontFamily: "var(--font-body)", fontSize: "clamp(10px, 0.9vw, 12px)" }}
           >
             Promoteur Immobilier à Abidjan · Villas à Bingerville
           </span>
-          CONSTRUIRE AUJOURD&apos;HUI,<br />
-          POUR LOGER LA CÔTE D&apos;IVOIRE DE DEMAIN
+          Construire aujourd&apos;hui,<br />
+          pour loger la Côte d&apos;Ivoire de demain
         </h1>
 
         <p
@@ -93,10 +94,10 @@ export default function HeroSlider() {
         </p>
 
         <div className="flex gap-4 flex-wrap justify-center">
-          <button className="px-9 py-4 cursor-pointer bg-[#1e5d2e] hover:bg-[#1e5d2e] text-white rounded text-sm font-semibold tracking-wide shadow-[0_4px_20px_rgba(46,125,50,0.4)] hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(46,125,50,0.5)] transition-all duration-250">
+          <button className="px-8 py-3.5 cursor-pointer bg-[#006c36] hover:bg-[#004824] text-white rounded-full text-sm font-medium tracking-wide transition-colors">
             Découvrir nos projets
           </button>
-          <button className="cursor-pointer bg-transparent hover:bg-white/15 text-white border-2 border-white/80 hover:border-white px-9 py-4 rounded text-sm font-semibold tracking-wide hover:-translate-y-1 transition-all duration-250">
+          <button className="cursor-pointer bg-transparent hover:bg-white/10 text-white border border-white/70 hover:border-white px-8 py-3.5 rounded-full text-sm font-medium tracking-wide transition-colors">
             Nous contacter
           </button>
         </div>

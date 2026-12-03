@@ -1,19 +1,22 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Playfair_Display, Outfit } from 'next/font/google';
+import { Cormorant_Garamond, Montserrat } from 'next/font/google';
 import '../globals.css';
 import Providers from './components/Providers';
 
-const playfair = Playfair_Display({
+// Grands titres
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-heading',
   display: 'swap',
 });
 
-const outfit = Outfit({
+// Textes courants
+const montserrat = Montserrat({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  variable: '--font-body',
   display: 'swap',
 });
 
@@ -100,7 +103,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${playfair.variable} ${outfit.variable}`}>
+    <html lang={locale} className={`${cormorant.variable} ${montserrat.variable}`}>
       <head>
         <script
           type="application/ld+json"

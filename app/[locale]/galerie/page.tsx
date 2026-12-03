@@ -412,7 +412,7 @@ function Lightbox({
             <button
               key={i}
               onClick={() => setIdx(i)}
-              className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-all duration-200 ${i === idx ? "border-[#1e5d2e] opacity-100" : "border-transparent opacity-40 hover:opacity-70"}`}
+              className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-all duration-200 ${i === idx ? "border-[#006c36] opacity-100" : "border-transparent opacity-40 hover:opacity-70"}`}
             >
               <Image src={img} alt="" fill className="object-cover" quality={40} sizes="64px" />
             </button>
@@ -449,7 +449,7 @@ function CollectionViewer({
           <ChevronLeft size={16} className="text-white" />
         </button>
         <div>
-          <p className="text-[#1e5d2e] text-[10px] uppercase tracking-[3px] font-semibold">Collection</p>
+          <p className="text-[#006c36] text-[10px] uppercase tracking-[3px] font-semibold">Collection</p>
           <h2 className="text-white font-bold text-sm">{collection.label}</h2>
         </div>
         <span className="ml-auto text-white/30 text-xs">{collection.images.length} photos</span>
@@ -514,14 +514,14 @@ export default function GaleriePage() {
             style={{ backgroundImage: "repeating-linear-gradient(0deg,white 0,white 1px,transparent 0,transparent 100px),repeating-linear-gradient(90deg,white 0,white 1px,transparent 0,transparent 100px)" }} />
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pt-[70px]">
-            <p className="text-[#1e5d2e] text-xs font-semibold tracking-[6px] uppercase mb-6">ZOH-HENAN Immobilier</p>
+            <p className="text-[#006c36] text-xs font-semibold tracking-[6px] uppercase mb-6">ZOH-HENAN Immobilier</p>
             <h1
-              className="text-white font-black leading-none mb-6 max-w-4xl"
-              style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(50px,9vw,110px)", textShadow: "0 4px 60px rgba(0,0,0,0.6)" }}
+              className="text-white font-semibold leading-none mb-6 max-w-4xl"
+              style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(50px,9vw,110px)", textShadow: "0 4px 60px rgba(0,0,0,0.6)" }}
             >
               Notre Galerie
             </h1>
-            <div className="w-16 h-[3px] bg-[#1e5d2e] rounded mx-auto mb-8" />
+            <div className="w-16 h-[3px] bg-[#006c36] rounded mx-auto mb-8" />
             <p className="text-white/60 text-base sm:text-lg max-w-lg leading-relaxed">
               Chaque image raconte une vision, une ambition, un foyer.
             </p>
@@ -534,7 +534,7 @@ export default function GaleriePage() {
               { val: collections.length, label: "Collections" },
             ].map((s, i) => (
               <div key={i} className="text-center">
-                <div className="text-white font-black text-3xl" style={{ fontFamily: "var(--font-playfair)" }}>{s.val}+</div>
+                <div className="text-white font-semibold text-3xl" style={{ fontFamily: "var(--font-heading)" }}>{s.val}+</div>
                 <div className="text-white/40 text-[10px] uppercase tracking-widest">{s.label}</div>
               </div>
             ))}
@@ -552,11 +552,11 @@ export default function GaleriePage() {
 
             <div className="mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Explorer par thème</p>
-                <h2 className="text-white font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(26px,4vw,44px)" }}>
+                <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Explorer par thème</p>
+                <h2 className="text-white font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,4vw,44px)" }}>
                   Nos Collections
                 </h2>
-                <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mt-4" />
+                <div className="w-10 h-[3px] bg-[#006c36] rounded mt-4" />
               </div>
               <p className="text-white/30 text-sm">{collections.length} collections · {collections.reduce((s, c) => s + c.images.length, 0)} photos</p>
             </div>
@@ -595,14 +595,14 @@ export default function GaleriePage() {
 
                   <div className="absolute bottom-0 left-0 p-8">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-8 h-[2px] bg-[#1e5d2e]" />
-                      <span className="text-[#1e5d2e] text-[10px] font-bold uppercase tracking-[3px]">{collections[0].images.length} photos</span>
+                      <div className="w-8 h-[2px] bg-[#006c36]" />
+                      <span className="text-[#006c36] text-[10px] font-bold uppercase tracking-[3px]">{collections[0].images.length} photos</span>
                     </div>
-                    <h3 className="text-white font-black mb-2" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(22px,3vw,36px)" }}>
+                    <h3 className="text-white font-semibold mb-2" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(22px,3vw,36px)" }}>
                       {collections[0].label}
                     </h3>
                     <p className="text-white/60 text-sm max-w-lg leading-relaxed mb-4">{collections[0].description}</p>
-                    <span className="inline-flex items-center gap-2 text-white text-sm font-bold border border-white/30 px-5 py-2.5 rounded-lg group-hover:bg-[#1e5d2e] group-hover:border-[#1e5d2e] transition-all duration-300">
+                    <span className="inline-flex items-center gap-2 text-white text-sm font-bold border border-white/30 px-5 py-2.5 rounded-lg group-hover:bg-[#006c36] group-hover:border-[#006c36] transition-all duration-300">
                       <Images size={15} />
                       Voir la collection
                     </span>
@@ -631,14 +631,14 @@ export default function GaleriePage() {
 
                       <div className="absolute bottom-0 left-0 right-0 p-6">
                         <div className="flex items-center gap-2 mb-2">
-                          <div className="w-5 h-[2px] bg-[#1e5d2e]" />
-                          <span className="text-[#1e5d2e] text-[10px] font-bold uppercase tracking-[3px]">{col.images.length} photos</span>
+                          <div className="w-5 h-[2px] bg-[#006c36]" />
+                          <span className="text-[#006c36] text-[10px] font-bold uppercase tracking-[3px]">{col.images.length} photos</span>
                         </div>
-                        <h3 className="text-white font-black mb-1" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(18px,2.5vw,26px)" }}>
+                        <h3 className="text-white font-semibold mb-1" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(18px,2.5vw,26px)" }}>
                           {col.label}
                         </h3>
                         <p className="text-white/50 text-xs leading-relaxed line-clamp-2 mb-4">{col.description}</p>
-                        <span className="inline-flex items-center gap-2 text-white/70 text-xs font-bold group-hover:text-[#1e5d2e] transition-colors duration-300">
+                        <span className="inline-flex items-center gap-2 text-white/70 text-xs font-bold group-hover:text-[#006c36] transition-colors duration-300">
                           <Images size={13} />
                           Voir la collection →
                         </span>

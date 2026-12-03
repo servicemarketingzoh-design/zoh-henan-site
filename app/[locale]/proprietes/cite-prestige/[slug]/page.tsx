@@ -108,7 +108,7 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
           <div className="flex justify-center gap-2 px-6 py-4 overflow-x-auto">
             {villa.photos.map((p, i) => (
               <button key={i} onClick={(e) => { e.stopPropagation(); setLightbox(i); }}
-                className={`flex-shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all ${i === lightbox ? "border-[#1e5d2e]" : "border-transparent opacity-50 hover:opacity-80"}`}>
+                className={`flex-shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all ${i === lightbox ? "border-[#006c36]" : "border-transparent opacity-50 hover:opacity-80"}`}>
                 <Image src={p} alt="" width={64} height={48} className="object-cover w-full h-full" />
               </button>
             ))}
@@ -130,9 +130,9 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
         {/* ── BREADCRUMB ────────────────────────────────────────────── */}
         <div className="bg-white border-b border-gray-100 px-6 sm:px-12 lg:px-20 py-3">
           <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/proprietes" className="hover:text-[#1e5d2e] transition-colors">Propriétés</Link>
+            <Link href="/proprietes" className="hover:text-[#006c36] transition-colors">Propriétés</Link>
             <span>›</span>
-            <Link href="/proprietes/cite-prestige" className="hover:text-[#1e5d2e] transition-colors">Cité Prestige</Link>
+            <Link href="/proprietes/cite-prestige" className="hover:text-[#006c36] transition-colors">Cité Prestige</Link>
             <span>›</span>
             <span className="text-gray-700 font-semibold">{villa.titre}</span>
           </div>
@@ -165,7 +165,7 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
                 </div>
                 {/* Badges */}
                 <div className="absolute top-4 left-4 flex gap-2">
-                  <span className={`text-xs font-bold px-3 py-1 rounded-full text-white ${villa.standing === "Haut" ? "bg-[#1e5d2e]" : villa.standing === "Bon" ? "bg-[#1a6b8a]" : "bg-gray-500"}`}>
+                  <span className={`text-xs font-bold px-3 py-1 rounded-full text-white ${villa.standing === "Haut" ? "bg-[#006c36]" : villa.standing === "Bon" ? "bg-[#1a6b8a]" : "bg-gray-500"}`}>
                     {villa.standing} Standing
                   </span>
                   {villa.badge && <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-white">{villa.badge}</span>}
@@ -176,7 +176,7 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
               <div className="grid grid-cols-4 gap-2">
                 {villa.photos.map((p, i) => (
                   <button key={i} onClick={() => setPhotoActive(i)}
-                    className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all duration-200 ${i === photoActive ? "border-[#1e5d2e]" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                    className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all duration-200 ${i === photoActive ? "border-[#006c36]" : "border-transparent opacity-60 hover:opacity-100"}`}>
                     <Image src={p} alt="" fill className="object-cover" />
                   </button>
                 ))}
@@ -189,22 +189,22 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
 
                 {/* Titre & type */}
                 <div>
-                  <p className="text-[#1e5d2e] text-xs font-bold uppercase tracking-[4px] mb-1">{typeLabels[villa.type] ?? villa.type} · Cité Prestige · Bingerville</p>
-                  <h1 className="text-gray-900 font-black leading-tight"
-                    style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(26px,3vw,36px)" }}>
+                  <p className="text-[#006c36] text-xs font-bold uppercase tracking-[4px] mb-1">{typeLabels[villa.type] ?? villa.type} · Cité Prestige · Bingerville</p>
+                  <h1 className="text-gray-900 font-semibold leading-tight"
+                    style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,3vw,36px)" }}>
                     {villa.titre}
                   </h1>
                   <div className="flex items-center gap-2 mt-2 text-gray-500 text-sm">
-                    <MapPin size={13} className="text-[#1e5d2e]" />
+                    <MapPin size={13} className="text-[#006c36]" />
                     Bingerville, Abidjan
                     <span className="text-gray-200">·</span>
                   </div>
                 </div>
 
                 {/* Prix */}
-                <div className="bg-[#1e5d2e]/5 border border-[#1e5d2e]/20 rounded-xl p-4">
+                <div className="bg-[#006c36]/5 border border-[#006c36]/20 rounded-xl p-4">
                   <p className="text-xs text-gray-400 mb-1">Prix indicatif à partir de</p>
-                  <p className="text-[#1e5d2e] font-black text-2xl" style={{ fontFamily: "var(--font-playfair)" }}>
+                  <p className="text-[#006c36] font-semibold text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
                     {formatPrix(villa.prix)}
                   </p>
                   <p className="text-xs text-gray-400 mt-1">* Tarif provisoire — à confirmer avec notre équipe</p>
@@ -232,7 +232,7 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
                   <button
                     onClick={() => enPanier ? remove(villa.slug) : add({ slug: villa.slug, titre: villa.titre, type: villa.type, prix: villa.prix, photo: villa.photos[0] })}
                     className={`w-full flex items-center justify-center gap-2 font-bold py-3.5 rounded-xl text-sm transition-all duration-200 ${
-                      enPanier ? "bg-[#1e5d2e]/10 text-[#1e5d2e] border-2 border-[#1e5d2e]/30" : "bg-[#1e5d2e] hover:bg-[#163f20] text-white"
+                      enPanier ? "bg-[#006c36]/10 text-[#006c36] border-2 border-[#006c36]/30" : "bg-[#006c36] hover:bg-[#004824] text-white"
                     }`}
                   >
                     {enPanier ? <><Check size={16} /> Dans ma sélection</> : <><ShoppingBag size={16} /> Ajouter à ma sélection</>}
@@ -243,7 +243,7 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
                     Renseignements WhatsApp
                   </a>
                   <Link href="/contact"
-                    className="w-full flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-[#1e5d2e]/40 text-gray-600 hover:text-[#1e5d2e] font-bold py-3.5 rounded-xl text-sm transition-all duration-200">
+                    className="w-full flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-[#006c36]/40 text-gray-600 hover:text-[#006c36] font-bold py-3.5 rounded-xl text-sm transition-all duration-200">
                     <Phone size={16} />
                     Contacter notre équipe
                   </Link>
@@ -256,21 +256,21 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
           {/* ── DESCRIPTION & ÉQUIPEMENTS ─────────────────────────── */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="bg-white rounded-2xl p-8 border border-gray-100">
-              <h2 className="text-gray-900 font-black mb-4" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(18px,2.5vw,24px)" }}>
+              <h2 className="text-gray-900 font-semibold mb-4" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(18px,2.5vw,24px)" }}>
                 Description
               </h2>
-              <div className="w-8 h-[2px] bg-[#1e5d2e] rounded mb-5" />
+              <div className="w-8 h-[2px] bg-[#006c36] rounded mb-5" />
               <p className="text-gray-600 text-sm leading-relaxed">{villa.description}</p>
             </div>
             <div className="bg-white rounded-2xl p-8 border border-gray-100">
-              <h2 className="text-gray-900 font-black mb-4" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(18px,2.5vw,24px)" }}>
+              <h2 className="text-gray-900 font-semibold mb-4" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(18px,2.5vw,24px)" }}>
                 Équipements & prestations
               </h2>
-              <div className="w-8 h-[2px] bg-[#1e5d2e] rounded mb-5" />
+              <div className="w-8 h-[2px] bg-[#006c36] rounded mb-5" />
               <ul className="space-y-3">
                 {villa.equipements.map((eq) => (
                   <li key={eq} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#1e5d2e] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-[#006c36] flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Check size={11} className="text-white" strokeWidth={3} />
                     </div>
                     <span className="text-gray-600 text-sm">{eq}</span>
@@ -283,24 +283,24 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
           {/* ── AUTRES VILLAS ─────────────────────────────────────── */}
           <div className="mt-12">
             <div className="flex items-center justify-between mb-7">
-              <h2 className="text-gray-900 font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(20px,3vw,28px)" }}>
+              <h2 className="text-gray-900 font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(20px,3vw,28px)" }}>
                 Autres villas disponibles
               </h2>
-              <Link href="/proprietes/cite-prestige" className="text-[#1e5d2e] text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
+              <Link href="/proprietes/cite-prestige" className="text-[#006c36] text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
                 Voir tout <ArrowLeft size={14} className="rotate-180" />
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {autresVillas.map((v) => (
                 <Link key={v.slug} href={`/proprietes/cite-prestige/${v.slug}`}
-                  className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:border-[#1e5d2e]/20 transition-all duration-300">
+                  className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:border-[#006c36]/20 transition-all duration-300">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image src={v.photos[0]} alt={v.titre} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-4">
-                    <p className="text-[#1e5d2e] text-[10px] font-bold uppercase tracking-widest mb-0.5">{v.type}</p>
-                    <h3 className="text-gray-900 font-bold text-base" style={{ fontFamily: "var(--font-playfair)" }}>{v.titre}</h3>
-                    <p className="text-[#1e5d2e] font-black text-sm mt-1">{formatPrix(v.prix)}</p>
+                    <p className="text-[#006c36] text-[10px] font-bold uppercase tracking-widest mb-0.5">{v.type}</p>
+                    <h3 className="text-gray-900 font-bold text-base" style={{ fontFamily: "var(--font-heading)" }}>{v.titre}</h3>
+                    <p className="text-[#006c36] font-semibold text-sm mt-1">{formatPrix(v.prix)}</p>
                   </div>
                 </Link>
               ))}
@@ -310,7 +310,7 @@ export default function VillaDetailPage({ params }: { params: Promise<{ slug: st
           {/* Retour */}
           <div className="mt-10">
             <Link href="/proprietes/cite-prestige"
-              className="inline-flex items-center gap-2 text-gray-400 hover:text-[#1e5d2e] text-sm font-semibold transition-colors">
+              className="inline-flex items-center gap-2 text-gray-400 hover:text-[#006c36] text-sm font-semibold transition-colors">
               <ArrowLeft size={15} /> Retour à la liste des villas
             </Link>
           </div>

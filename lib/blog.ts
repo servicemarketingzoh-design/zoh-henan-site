@@ -1,11 +1,13 @@
-// Articles du blog. Pour l'instant ce sont des exemples de démonstration
-// servant à valider le design ; ils pourront être remplacés par de vrais
-// articles (ou branchés sur Supabase comme les actualités).
+// Articles du blog.
+// Dans les textes, **mot** s'affiche en gras.
 
-export type BlogSection = {
-  heading: string;
-  paragraphs: string[];
-};
+export type BlogBlock =
+  | { type: "lead"; text: string }
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "quote"; text: string };
 
 export type BlogPost = {
   slug: string;
@@ -17,184 +19,127 @@ export type BlogPost = {
   author: string;
   image: string;
   featured?: boolean;
-  sections: BlogSection[];
+  blocks: BlogBlock[];
 };
-
-export const blogCategories = ["Guide d'achat", "Financement", "Juridique", "Conseils", "Vivre à Bingerville", "Investissement"];
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "acheter-une-villa-a-bingerville-guide-complet",
-    title: "Acheter une villa à Bingerville : le guide complet",
+    slug: "villa-basse-ou-duplex-comment-choisir",
+    title: "Villa basse ou duplex : comment choisir la maison adaptée à votre famille ?",
     excerpt:
-      "Choix de la villa, réservation, financement, remise des clés : toutes les étapes pour devenir propriétaire en toute sérénité à la Cité Prestige.",
-    category: "Guide d'achat",
-    date: "20 octobre 2026",
-    readingTime: 7,
-    author: "Équipe Zoh-Henan",
-    image: "/images/nos-proprietes/cite-prestige/DUPLEX 6P/VILLA DUPLEX 6P VUE01.webp",
-    featured: true,
-    sections: [
-      {
-        heading: "1. Définir votre projet",
-        paragraphs: [
-          "Avant de choisir une villa, posez les bases : taille de votre famille, budget global, mode de financement et horizon d'emménagement. Une villa 3 pièces plain-pied ne répond pas aux mêmes besoins qu'un duplex 6 pièces.",
-          "Nos conseillers vous aident gratuitement à clarifier ces critères lors d'un premier échange, en agence ou sur WhatsApp.",
-        ],
-      },
-      {
-        heading: "2. Réserver et sécuriser votre villa",
-        paragraphs: [
-          "Une fois la villa choisie, la réservation se fait par la signature d'un acte et le versement d'un acompte. Vous recevez les documents attestant de la régularité du programme : ACD, agrément promoteur et agrément du programme immobilier.",
-        ],
-      },
-      {
-        heading: "3. Financer et signer",
-        paragraphs: [
-          "Crédit bancaire, partenariat CNPS ou fonds propres : le dossier de financement est monté avec l'aide de nos équipes. La signature du contrat de vente officialise ensuite votre acquisition.",
-          "À la livraison, vous recevez les clés et votre Certificat de Mutation de Propriété Foncière (CMPF), qui fait de vous le plein propriétaire de votre bien.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "acd-cmpf-agrement-documents-qui-protegent-votre-achat",
-    title: "ACD, CMPF, agrément : les documents qui protègent votre achat",
-    excerpt:
-      "Comprendre les documents officiels à exiger d'un promoteur immobilier en Côte d'Ivoire pour acheter sans risque.",
-    category: "Juridique",
-    date: "12 octobre 2026",
-    readingTime: 5,
-    author: "Service juridique",
-    image: "/images/accueil/hero-slider/GUERITE ENTREE PRINCIPALE.jpg",
-    sections: [
-      {
-        heading: "L'Arrêté de Concession Définitive (ACD)",
-        paragraphs: [
-          "L'ACD est le titre foncier définitif délivré par l'État. Il prouve que le terrain sur lequel est bâti le programme appartient légalement au promoteur et qu'il peut être découpé et vendu.",
-        ],
-      },
-      {
-        heading: "L'agrément promoteur et l'agrément du programme",
-        paragraphs: [
-          "Délivrés par le Ministère de l'Urbanisme et des Cadres de Vie, ils attestent que le promoteur est autorisé à exercer et que le programme respecte les règles d'urbanisme. L'agrément du programme fait office de permis de construire.",
-        ],
-      },
-      {
-        heading: "Le CMPF",
-        paragraphs: [
-          "Le Certificat de Mutation de Propriété Foncière transfère officiellement la propriété du lot à l'acquéreur. Chez Zoh-Henan, il est inclus avec chaque villa.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "financer-sa-villa-en-cote-d-ivoire",
-    title: "Crédit immobilier en Côte d'Ivoire : comment financer votre villa",
-    excerpt:
-      "Banques partenaires, financement CNPS, apport personnel : tour d'horizon des solutions pour concrétiser votre projet.",
-    category: "Financement",
-    date: "3 octobre 2026",
-    readingTime: 6,
-    author: "Équipe commerciale",
-    image: "/images/nos-proprietes/cite-prestige/BASSE 5P/VILLA BASSE 5P VUE01.webp",
-    sections: [
-      {
-        heading: "Le crédit bancaire",
-        paragraphs: [
-          "Les banques ivoiriennes proposent des crédits habitat sur 10 à 20 ans. Zoh-Henan travaille notamment avec la BHCI et la Société Générale CI pour faciliter l'étude des dossiers.",
-        ],
-      },
-      {
-        heading: "Le partenariat CNPS",
-        paragraphs: [
-          "Les affiliés à la CNPS peuvent bénéficier de conditions de financement avantageuses grâce à l'accord signé avec Zoh-Henan Immobilier.",
-        ],
-      },
-      {
-        heading: "Préparer son dossier",
-        paragraphs: [
-          "Bulletins de salaire, relevés bancaires, pièce d'identité, attestation de travail : rassembler ces pièces en amont accélère nettement l'accord de financement.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "plain-pied-ou-duplex-quelle-villa-choisir",
-    title: "Plain-pied ou duplex : quelle villa choisir pour votre famille ?",
-    excerpt:
-      "Espace, budget, accessibilité, évolution de la famille : nos conseils pour choisir le bon type de villa.",
+      "Plain-pied ou maison à étage ? Le bon choix dépend surtout de votre façon de vivre. Les critères qui comptent, les 4 questions à vous poser et les villas de la Cité Prestige.",
     category: "Conseils",
-    date: "25 septembre 2026",
-    readingTime: 4,
-    author: "Équipe Zoh-Henan",
-    image: "/images/nos-proprietes/cite-prestige/DUPLEX 4P/VILLA DUPLEX 4P VUE04_.webp",
-    sections: [
-      {
-        heading: "Les atouts du plain-pied",
-        paragraphs: [
-          "Tout est au même niveau : idéal pour les jeunes enfants, les parents âgés et pour un entretien simplifié. Les villas SAPHIR et ÉMERAUDE en sont de bons exemples.",
-        ],
-      },
-      {
-        heading: "Les atouts du duplex",
-        paragraphs: [
-          "Le duplex sépare les espaces de vie et de nuit et offre plus de pièces sur un terrain équivalent. Il convient aux familles nombreuses et aux investisseurs.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "bingerville-commune-qui-attire-les-familles",
-    title: "Bingerville, la commune qui attire les familles abidjanaises",
-    excerpt:
-      "Cadre verdoyant, accès rapide au Plateau, nouvelles infrastructures : pourquoi Bingerville séduit de plus en plus.",
-    category: "Vivre à Bingerville",
-    date: "15 septembre 2026",
-    readingTime: 5,
-    author: "Équipe Zoh-Henan",
-    image: "/images/accueil/hero-slider/Perspective masse 01.jpg",
-    sections: [
-      {
-        heading: "Un cadre de vie apaisé",
-        paragraphs: [
-          "À l'est d'Abidjan, Bingerville offre un environnement calme et verdoyant, loin de l'agitation des grandes communes, tout en restant à une vingtaine de minutes du Plateau.",
-        ],
-      },
-      {
-        heading: "Une commune en plein essor",
-        paragraphs: [
-          "Routes, écoles, commerces : les nouveaux aménagements renforcent l'attractivité de la commune et la valeur des biens qui y sont construits.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "investir-depuis-la-diaspora",
-    title: "Investir dans l'immobilier ivoirien depuis la diaspora",
-    excerpt:
-      "Suivi à distance, sécurité juridique, paiements : nos conseils pour investir sereinement depuis l'étranger.",
-    category: "Investissement",
-    date: "2 septembre 2026",
+    date: "3 décembre 2026",
     readingTime: 6,
-    author: "Équipe commerciale",
-    image: "/images/zoh-henan-construction/batiments/4T5B0605.JPG",
-    sections: [
+    author: "Équipe Zoh-Henan",
+    image: "/images/nos-proprietes/cite-prestige/DUPLEX 4P/VILLA DUPLEX 4P VUE01.webp",
+    featured: true,
+    blocks: [
       {
-        heading: "Choisir un promoteur agréé",
-        paragraphs: [
-          "À distance, la confiance est essentielle. Vérifiez les agréments du promoteur et la présence d'un ACD sur le terrain avant tout versement.",
+        type: "lead",
+        text: "Et vous, vous vous voyez plutôt monter l'escalier chaque soir pour rejoindre votre chambre, ou ouvrir directement votre porte sur la terrasse au réveil ?",
+      },
+      {
+        type: "p",
+        text: "Si vous préparez l'achat de votre maison, cette question vous a sûrement déjà traversé l'esprit. Villa de plain-pied (villa basse) ou maison à étage (villa duplex) : on pense souvent que c'est une affaire de goût. En réalité, le bon choix dépend surtout de votre façon de vivre.",
+      },
+      {
+        type: "p",
+        text: "Chez Zoh-Henan, promoteur immobilier et constructeur agréé depuis bientôt dix ans, cette question est au cœur de notre métier. À la Cité Prestige, à Bingerville, nous construisons des cadres de vie paisibles et sécurisés, avec des villas basses comme des duplex. Alors, qui va habiter la maison ? Comment recevez-vous ? Quel budget voulez-vous y consacrer ? Faisons ensemble le tour des critères qui comptent vraiment, voyons quel modèle correspond à chaque famille, et pourquoi il est si important d'être bien accompagné pour faire ce choix.",
+      },
+      { type: "h2", text: "La villa basse : toute la vie sur un seul niveau" },
+      {
+        type: "p",
+        text: "La villa basse, qu'on appelle aussi villa de plain-pied, rassemble toutes les pièces au rez-de-chaussée. Pas de marches à monter, pas d'étage à gérer : tout est à portée de main. Ses atouts :",
+      },
+      {
+        type: "list",
+        items: [
+          "**Aucun escalier.** C'est un vrai confort au quotidien pour les jeunes enfants, les parents âgés ou les personnes à mobilité réduite.",
+          "**Une vie tournée vers l'extérieur.** On passe du salon à la terrasse, puis à la cour, en quelques pas.",
+          "**Un budget plus accessible**, à nombre de pièces égal.",
+          "**Un entretien plus simple**, parce que tout se fait sur un seul niveau.",
+        ],
+      },
+      { type: "h2", text: "Le duplex : plus d'espace, plus d'intimité" },
+      {
+        type: "p",
+        text: "Le duplex, lui, répartit la maison sur deux niveaux. En général, les pièces de vie sont au rez-de-chaussée et les chambres à l'étage. Chacun trouve plus facilement son coin à soi. Ses atouts :",
+      },
+      {
+        type: "list",
+        items: [
+          "**Une séparation entre le jour et la nuit.** Vous pouvez recevoir au salon sans déranger ceux qui dorment à l'étage.",
+          "**Plus de pièces**, ce qui change tout pour les grandes familles.",
+          "**Des vues dégagées** depuis les balcons de l'étage.",
+          "**Une image de standing** appréciée, y compris le jour où vous voudrez revendre ou mettre en location.",
+        ],
+      },
+      { type: "h2", text: "Les 4 questions à vous poser avant de choisir" },
+      {
+        type: "p",
+        text: "Villa basse ou duplex, chacun a donc ses atouts. Pour savoir lequel vous correspond vraiment, posez-vous ces quatre questions.",
+      },
+      {
+        type: "p",
+        text: "**1. Qui va vivre dans la maison ?** Un couple avec de jeunes enfants, ou une famille qui accueille des parents âgés, sera souvent plus à l'aise de plain-pied. Une grande famille avec des adolescents appréciera l'intimité qu'offre un duplex : chacun son espace, chacun son rythme.",
+      },
+      {
+        type: "p",
+        text: "**2. Comment aimez-vous recevoir ?** Si la famille et les amis passent souvent à la maison, le duplex garde les chambres à l'abri des allées et venues. Si vous rêvez plutôt de fêtes en plein air, une villa basse avec une grande terrasse sera idéale.",
+      },
+      {
+        type: "p",
+        text: "**3. Quel est votre budget ?** À nombre de pièces égal, la villa basse reste plus abordable. Pour faire le calcul sereinement, notre article sur les prix vous guide pas à pas.",
+      },
+      {
+        type: "p",
+        text: "**4. Et dans cinq ou dix ans ?** La maison que vous choisissez aujourd'hui accueillera votre famille pendant longtemps. La famille va-t-elle s'agrandir ? Vos parents viendront-ils s'installer chez vous ? Aurez-vous besoin d'un bureau pour travailler à la maison ? Pensez à demain autant qu'à aujourd'hui.",
+      },
+      { type: "h2", text: "Les 5 villas de la Cité Prestige Zoh-Henan" },
+      {
+        type: "p",
+        text: "Pour répondre à chacune de ces situations, nous avons imaginé à la Cité Prestige une diversité de modèles, de la villa basse pour un premier achat au grand duplex familial.",
+      },
+      {
+        type: "table",
+        head: ["Villa", "Type", "Pour qui ?"],
+        rows: [
+          ["Saphir · 3 pièces · 200 m²", "Basse", "Jeune couple, premier achat. Cuisine ouverte, deux terrasses, petite cour à transformer en jardin."],
+          ["Émeraude · 5 pièces · 300 m²", "Basse", "Famille qui veut de l'espace sans escalier. Chambres avec salle d'eau, grande terrasse arrière."],
+          ["Topaze · 4 pièces · 250 m²", "Duplex", "Famille moyenne. Garage, salon et salle à manger au rez-de-chaussée, suite parentale avec dressing et balcon."],
+          ["Diamant · 5 pièces · 350 m²", "Duplex", "Famille qui aime la lumière. Grandes baies vitrées, terrasse panoramique au-dessus du garage."],
+          ["Prestige · 6 pièces · 350 m²", "Duplex", "Grande famille. Quatre chambres autonomes à l'étage, balcons avec garde-corps en verre."],
         ],
       },
       {
-        heading: "Suivre l'avancement de son chantier",
-        paragraphs: [
-          "Photos, vidéos et points réguliers avec un conseiller dédié permettent de suivre la construction de votre villa où que vous soyez.",
+        type: "p",
+        text: "Toutes nos villas disposent d'un garage et sont pensées pour la ventilation naturelle et l'économie d'énergie.",
+      },
+      { type: "h2", text: "L'essentiel" },
+      {
+        type: "list",
+        items: [
+          "**Villa basse** : confort sans escalier, vie à l'extérieur, budget plus doux.",
+          "**Duplex** : plus de pièces et une vraie séparation jour/nuit.",
+          "**Choisissez pour vos besoins futurs** : une villa basse ne se transforme pas en duplex.",
         ],
+      },
+      { type: "h2", text: "Zoh-Henan, votre allié pour faire le bon choix" },
+      {
+        type: "p",
+        text: "Ce choix compte d'autant plus chez Zoh-Henan que nos maisons ne sont pas modifiables : seul l'intérieur peut évoluer. Le modèle que vous choisissez sera donc celui de votre famille pendant de longues années. C'est pourquoi, en toute transparence et avec notre expertise, nos commerciaux prennent le temps de vous écouter et de vous expliquer, étape par étape, comment les choses se passent. Ils vous aident à trouver, parmi nos modèles, la villa qui correspond à votre famille d'aujourd'hui et de demain, puis restent à vos côtés jusqu'à la remise des clés.",
+      },
+      { type: "quote", text: "Un cadre de vie paisible et sécurisé pour votre famille ? Ici, c'est possible." },
+      {
+        type: "p",
+        text: "**Vous hésitez encore entre deux modèles ?** Venez visiter nos villas à Bingerville et comparez sur place. Contactez-nous au **+225 07 16 17 17 17**.",
       },
     ],
   },
 ];
+
+export const blogCategories = Array.from(new Set(blogPosts.map((p) => p.category)));
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);

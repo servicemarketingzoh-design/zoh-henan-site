@@ -29,16 +29,16 @@ export default function PanierPage() {
         <section className="bg-white border-b border-gray-100 py-10 px-6 sm:px-12 lg:px-20">
           <div className="max-w-5xl mx-auto">
             <Link href="/proprietes/cite-prestige"
-              className="inline-flex items-center gap-1.5 text-gray-400 hover:text-[#1e5d2e] text-sm font-semibold transition-colors mb-5">
+              className="inline-flex items-center gap-1.5 text-gray-400 hover:text-[#006c36] text-sm font-semibold transition-colors mb-5">
               <ArrowLeft size={14} /> Continuer à explorer
             </Link>
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#1e5d2e]/10 flex items-center justify-center">
-                <ShoppingBag size={22} className="text-[#1e5d2e]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#006c36]/10 flex items-center justify-center">
+                <ShoppingBag size={22} className="text-[#006c36]" />
               </div>
               <div>
-                <h1 className="text-gray-900 font-black"
-                  style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(22px,3.5vw,36px)" }}>
+                <h1 className="text-gray-900 font-semibold"
+                  style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(22px,3.5vw,36px)" }}>
                   Ma Sélection
                 </h1>
                 <p className="text-gray-400 text-sm">
@@ -57,14 +57,14 @@ export default function PanierPage() {
               <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-6">
                 <ShoppingBag size={36} strokeWidth={1.5} className="text-gray-300" />
               </div>
-              <h2 className="text-gray-900 font-black mb-3" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(20px,3vw,30px)" }}>
+              <h2 className="text-gray-900 font-semibold mb-3" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(20px,3vw,30px)" }}>
                 Votre sélection est vide
               </h2>
               <p className="text-gray-400 text-sm mb-8 max-w-sm mx-auto">
                 Parcourez nos villas et ajoutez celles qui vous intéressent à votre sélection.
               </p>
               <Link href="/proprietes/cite-prestige"
-                className="inline-flex items-center gap-2 bg-[#1e5d2e] hover:bg-[#163f20] text-white font-bold px-8 py-4 rounded-xl text-sm transition-colors duration-200">
+                className="inline-flex items-center gap-2 bg-[#006c36] hover:bg-[#004824] text-white font-bold px-8 py-4 rounded-xl text-sm transition-colors duration-200">
                 Explorer les villas
                 <ArrowRight size={16} />
               </Link>
@@ -75,7 +75,7 @@ export default function PanierPage() {
               {/* ── LISTE DES VILLAS ─────────────────────────────── */}
               <div className="lg:col-span-2 space-y-4">
                 {items.map((item) => (
-                  <div key={item.slug} className="bg-white rounded-2xl border border-gray-100 overflow-hidden flex gap-0 hover:border-[#1e5d2e]/20 hover:shadow-sm transition-all duration-200">
+                  <div key={item.slug} className="bg-white rounded-2xl border border-gray-100 overflow-hidden flex gap-0 hover:border-[#006c36]/20 hover:shadow-sm transition-all duration-200">
                     {/* Photo */}
                     <div className="relative w-32 sm:w-44 flex-shrink-0">
                       <Image src={item.photo} alt={item.titre} fill className="object-cover" />
@@ -83,15 +83,15 @@ export default function PanierPage() {
                     {/* Infos */}
                     <div className="flex-1 p-5 flex flex-col justify-between">
                       <div>
-                        <p className="text-[#1e5d2e] text-[10px] font-bold uppercase tracking-widest mb-1">{item.type} · Cité Prestige</p>
-                        <h3 className="text-gray-900 font-black text-lg leading-tight" style={{ fontFamily: "var(--font-playfair)" }}>
+                        <p className="text-[#006c36] text-[10px] font-bold uppercase tracking-widest mb-1">{item.type} · Cité Prestige</p>
+                        <h3 className="text-gray-900 font-semibold text-lg leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
                           {item.titre}
                         </h3>
-                        <p className="text-[#1e5d2e] font-black text-base mt-1">{formatPrix(item.prix)}</p>
+                        <p className="text-[#006c36] font-semibold text-base mt-1">{formatPrix(item.prix)}</p>
                       </div>
                       <div className="flex items-center justify-between mt-3">
                         <Link href={`/proprietes/cite-prestige/${item.slug}`}
-                          className="text-[#1e5d2e] text-xs font-bold hover:underline">
+                          className="text-[#006c36] text-xs font-bold hover:underline">
                           Voir les détails →
                         </Link>
                         <button onClick={() => remove(item.slug)}
@@ -112,7 +112,7 @@ export default function PanierPage() {
               {/* ── RÉCAPITULATIF ────────────────────────────────── */}
               <div className="lg:col-span-1">
                 <div className="bg-white rounded-2xl border border-gray-100 p-7 sticky top-24 space-y-5">
-                  <h2 className="text-gray-900 font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(18px,2.5vw,22px)" }}>
+                  <h2 className="text-gray-900 font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(18px,2.5vw,22px)" }}>
                     Récapitulatif
                   </h2>
                   <div className="space-y-2 border-b border-gray-100 pb-4">
@@ -125,7 +125,7 @@ export default function PanierPage() {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-500 text-sm">Total indicatif</span>
-                    <span className="text-[#1e5d2e] font-black text-lg" style={{ fontFamily: "var(--font-playfair)" }}>{formatPrix(total)}</span>
+                    <span className="text-[#006c36] font-semibold text-lg" style={{ fontFamily: "var(--font-heading)" }}>{formatPrix(total)}</span>
                   </div>
                   <p className="text-gray-400 text-xs">* Prix provisoires. Un conseiller vous contactera pour les tarifs définitifs.</p>
 
@@ -139,7 +139,7 @@ export default function PanierPage() {
                       Envoyer via WhatsApp
                     </a>
                     <Link href="/contact"
-                      className="w-full flex items-center justify-center gap-2 bg-[#1e5d2e] hover:bg-[#163f20] text-white font-bold py-3.5 rounded-xl text-sm transition-colors duration-200">
+                      className="w-full flex items-center justify-center gap-2 bg-[#006c36] hover:bg-[#004824] text-white font-bold py-3.5 rounded-xl text-sm transition-colors duration-200">
                       <Phone size={16} />
                       Demander un rendez-vous
                     </Link>

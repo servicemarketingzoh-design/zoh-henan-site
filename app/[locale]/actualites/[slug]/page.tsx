@@ -53,12 +53,12 @@ export default async function ActualiteDetailPage({
           <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
             <div className="max-w-4xl mx-auto">
               <div className="flex items-center gap-3 mb-3">
-                <span className="bg-[#1e5d2e] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1">
+                <span className="bg-[#006c36] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1">
                   <Tag size={10} />{actu.categorie}
                 </span>
                 <span className="flex items-center gap-1 text-white/70 text-xs"><CalendarDays size={12} />{actu.date}</span>
               </div>
-              <h1 className="text-white font-black leading-tight" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px,4vw,46px)" }}>
+              <h1 className="text-white font-semibold leading-tight" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,4vw,46px)" }}>
                 {actu.titre}
               </h1>
             </div>
@@ -67,7 +67,7 @@ export default async function ActualiteDetailPage({
 
         <section className="py-16 px-6 sm:px-12 lg:px-20 bg-white">
           <div className="max-w-4xl mx-auto">
-            <Link href="/actualites" className="inline-flex items-center gap-2 text-[#1e5d2e] text-sm font-semibold mb-10 hover:underline">
+            <Link href="/actualites" className="inline-flex items-center gap-2 text-[#006c36] text-sm font-semibold mb-10 hover:underline">
               <ArrowLeft size={16} /> Retour aux actualités
             </Link>
             <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed space-y-4">
@@ -78,8 +78,8 @@ export default async function ActualiteDetailPage({
 
             {actu.photos.length > 0 && (
               <div className="mt-14">
-                <h2 className="text-gray-900 font-black mb-6" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(20px,3vw,30px)" }}>Photos de l&apos;événement</h2>
-                <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mb-8" />
+                <h2 className="text-gray-900 font-semibold mb-6" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(20px,3vw,30px)" }}>Photos de l&apos;événement</h2>
+                <div className="w-10 h-[3px] bg-[#006c36] rounded mb-8" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {actu.photos.map((photo, photoIndex) => (
                     <div key={photo} className={`relative overflow-hidden rounded-2xl ${photoIndex === 0 ? "sm:col-span-2 sm:row-span-2 h-80" : "h-48"}`}>
@@ -92,7 +92,7 @@ export default async function ActualiteDetailPage({
 
             {actu.video && (
               <div className="mt-14">
-                <h2 className="text-gray-900 font-black mb-6" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(20px,3vw,30px)" }}>Vidéo</h2>
+                <h2 className="text-gray-900 font-semibold mb-6" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(20px,3vw,30px)" }}>Vidéo</h2>
                 <div className="aspect-video rounded-xl overflow-hidden">
                   <iframe src={actu.video} className="w-full h-full" allowFullScreen title="Vidéo événement" />
                 </div>
@@ -105,14 +105,14 @@ export default async function ActualiteDetailPage({
           <div className="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between gap-4">
             {prev ? (
               <Link href={`/actualites/${prev.slug}`} className="flex items-center gap-3 group max-w-xs">
-                <ArrowLeft size={18} className="text-[#1e5d2e] shrink-0" />
-                <div><p className="text-[10px] uppercase text-gray-400">Article précédent</p><p className="text-gray-700 text-sm font-semibold group-hover:text-[#1e5d2e]">{prev.titre}</p></div>
+                <ArrowLeft size={18} className="text-[#006c36] shrink-0" />
+                <div><p className="text-[10px] uppercase text-gray-400">Article précédent</p><p className="text-gray-700 text-sm font-semibold group-hover:text-[#006c36]">{prev.titre}</p></div>
               </Link>
             ) : <div />}
             {next ? (
               <Link href={`/actualites/${next.slug}`} className="flex items-center gap-3 group max-w-xs sm:text-right sm:flex-row-reverse">
-                <ArrowRight size={18} className="text-[#1e5d2e] shrink-0" />
-                <div><p className="text-[10px] uppercase text-gray-400">Article suivant</p><p className="text-gray-700 text-sm font-semibold group-hover:text-[#1e5d2e]">{next.titre}</p></div>
+                <ArrowRight size={18} className="text-[#006c36] shrink-0" />
+                <div><p className="text-[10px] uppercase text-gray-400">Article suivant</p><p className="text-gray-700 text-sm font-semibold group-hover:text-[#006c36]">{next.titre}</p></div>
               </Link>
             ) : <div />}
           </div>

@@ -95,7 +95,7 @@ function GaleriePopup({ images, titre, onClose }: GaleriePopupProps) {
             <button
               key={i}
               onClick={() => setActive(i)}
-              className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-200 ${i === active ? "border-[#1e5d2e]" : "border-transparent opacity-60 hover:opacity-100"}`}
+              className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-200 ${i === active ? "border-[#006c36]" : "border-transparent opacity-60 hover:opacity-100"}`}
             >
               <Image src={img} alt="" fill className="object-cover" quality={60} sizes="80px" />
             </button>
@@ -146,15 +146,15 @@ export default function ZohHenanConstructionPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#1e5d2e]" />
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#006c36]" />
           <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-12 lg:px-20">
             <div className="max-w-3xl">
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[5px] uppercase mb-5">Branche Construction</p>
-              <h1 className="text-white font-black leading-tight mb-6"
-                style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(36px,6vw,70px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[5px] uppercase mb-5">Branche Construction</p>
+              <h1 className="text-white font-semibold leading-tight mb-6"
+                style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(36px,6vw,70px)" }}>
                 ZOH HENAN<br />Construction
               </h1>
-              <div className="w-14 h-[3px] bg-[#1e5d2e] rounded mb-8" />
+              <div className="w-14 h-[3px] bg-[#006c36] rounded mb-8" />
               <p className="text-white/80 text-lg leading-relaxed max-w-2xl">
                 Véritable moteur opérationnel de ZOH-HENAN Immobilier, la Direction de Construction et des Travaux transforme chaque vision immobilière en réalité bâtie, avec rigueur, expertise et ambition.
               </p>
@@ -168,7 +168,7 @@ export default function ZohHenanConstructionPage() {
               { val: "15+", label: "Ans d'exp." },
             ].map((s) => (
               <div key={s.label} className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-5 py-3 text-center">
-                <div className="text-white font-black text-lg" style={{ fontFamily: "var(--font-playfair)" }}>{s.val}</div>
+                <div className="text-white font-semibold text-lg" style={{ fontFamily: "var(--font-heading)" }}>{s.val}</div>
                 <div className="text-white/60 text-[9px] uppercase tracking-wider">{s.label}</div>
               </div>
             ))}
@@ -179,12 +179,12 @@ export default function ZohHenanConstructionPage() {
         <section className="py-24 px-6 sm:px-12 lg:px-20 bg-white">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Notre vision</p>
-              <h2 className="text-gray-900 font-black mb-4 leading-tight"
-                style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px,3.5vw,38px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Notre vision</p>
+              <h2 className="text-gray-900 font-semibold mb-4 leading-tight"
+                style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3.5vw,38px)" }}>
                 Construire, pas seulement concevoir
               </h2>
-              <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mb-6" />
+              <div className="w-10 h-[3px] bg-[#006c36] rounded mb-6" />
               <div className="space-y-4 text-gray-600 text-[15px] leading-relaxed">
                 <p>La société ZOH-HENAN Immobilier s'appuie sur deux leviers fondamentaux : <strong className="text-gray-900">l'ingénierie et la conception</strong> de projets innovants, et la <strong className="text-gray-900">construction et la réalisation</strong> de travaux de qualité.</p>
                 <p>Notre mission est claire : construire tous les projets que nous développons, mais aussi <strong className="text-gray-900">accompagner nos partenaires externes</strong> en leur offrant des solutions fiables, durables et adaptées à leurs besoins.</p>
@@ -209,7 +209,7 @@ export default function ZohHenanConstructionPage() {
                     { val: "3", label: "Cabinets partenaires" },
                   ].map((s) => (
                     <div key={s.label} className="bg-white/15 backdrop-blur-sm rounded-lg p-3 text-center border border-white/20">
-                      <div className="text-white font-black text-xl" style={{ fontFamily: "var(--font-playfair)" }}>{s.val}</div>
+                      <div className="text-white font-semibold text-xl" style={{ fontFamily: "var(--font-heading)" }}>{s.val}</div>
                       <div className="text-white/70 text-[9px] uppercase tracking-wide leading-tight">{s.label}</div>
                     </div>
                   ))}
@@ -223,11 +223,11 @@ export default function ZohHenanConstructionPage() {
         <section className="py-24 px-6 sm:px-12 lg:px-20 bg-gray-950">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Organisation</p>
-              <h2 className="text-white font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px,3.5vw,40px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Organisation</p>
+              <h2 className="text-white font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3.5vw,40px)" }}>
                 Nos Deux Services
               </h2>
-              <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mx-auto mt-4" />
+              <div className="w-10 h-[3px] bg-[#006c36] rounded mx-auto mt-4" />
               <p className="text-white/50 text-sm mt-4">Cliquez sur un service pour voir les réalisations</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -246,12 +246,12 @@ export default function ZohHenanConstructionPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 group-hover:from-black/95 transition-all duration-500" />
                 <div className="absolute inset-0 p-7 flex flex-col justify-end">
-                  <div className="w-14 h-14 rounded-2xl bg-[#1e5d2e]/20 border border-[#1e5d2e]/40 flex items-center justify-center mb-4 group-hover:bg-[#1e5d2e]/40 transition-colors">
-                    <Building2 size={28} strokeWidth={1.5} className="text-[#1e5d2e]" />
+                  <div className="w-14 h-14 rounded-2xl bg-[#006c36]/20 border border-[#006c36]/40 flex items-center justify-center mb-4 group-hover:bg-[#006c36]/40 transition-colors">
+                    <Building2 size={28} strokeWidth={1.5} className="text-[#006c36]" />
                   </div>
-                  <h3 className="text-white font-bold text-xl mb-2" style={{ fontFamily: "var(--font-playfair)" }}>Travaux de Bâtiments</h3>
+                  <h3 className="text-white font-bold text-xl mb-2" style={{ fontFamily: "var(--font-heading)" }}>Travaux de Bâtiments</h3>
                   <p className="text-white/60 text-sm leading-relaxed">Conception et réalisation d'ouvrages immobiliers modernes, fonctionnels et durables.</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[#1e5d2e] text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all">
+                  <span className="mt-4 inline-flex items-center gap-2 text-[#006c36] text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all">
                     Voir les réalisations →
                   </span>
                 </div>
@@ -271,12 +271,12 @@ export default function ZohHenanConstructionPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 group-hover:from-black/95 transition-all duration-500" />
                 <div className="absolute inset-0 p-7 flex flex-col justify-end">
-                  <div className="w-14 h-14 rounded-2xl bg-[#1e5d2e]/20 border border-[#1e5d2e]/40 flex items-center justify-center mb-4 group-hover:bg-[#1e5d2e]/40 transition-colors">
-                    <Droplets size={28} strokeWidth={1.5} className="text-[#1e5d2e]" />
+                  <div className="w-14 h-14 rounded-2xl bg-[#006c36]/20 border border-[#006c36]/40 flex items-center justify-center mb-4 group-hover:bg-[#006c36]/40 transition-colors">
+                    <Droplets size={28} strokeWidth={1.5} className="text-[#006c36]" />
                   </div>
-                  <h3 className="text-white font-bold text-xl mb-2" style={{ fontFamily: "var(--font-playfair)" }}>Travaux Publics & VRD</h3>
+                  <h3 className="text-white font-bold text-xl mb-2" style={{ fontFamily: "var(--font-heading)" }}>Travaux Publics & VRD</h3>
                   <p className="text-white/60 text-sm leading-relaxed">Routes, assainissement, adduction d'eau, réseaux électriques et voiries.</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[#1e5d2e] text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all">
+                  <span className="mt-4 inline-flex items-center gap-2 text-[#006c36] text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all">
                     Voir les réalisations →
                   </span>
                 </div>
@@ -295,10 +295,10 @@ export default function ZohHenanConstructionPage() {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a2e14]/80 via-black/50 to-[#0a2e14]/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#004824]/80 via-black/50 to-[#004824]/80" />
           <div className="absolute inset-0 flex items-center justify-center">
             <p className="text-white/90 text-xl sm:text-2xl font-bold text-center max-w-2xl px-6 leading-relaxed"
-              style={{ fontFamily: "var(--font-playfair)" }}>
+              style={{ fontFamily: "var(--font-heading)" }}>
               « Chaque villa est le fruit d'une expertise collective et d'une exigence absolue. »
             </p>
           </div>
@@ -308,32 +308,32 @@ export default function ZohHenanConstructionPage() {
         <section className="py-24 px-6 sm:px-12 lg:px-20 bg-white">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Structure</p>
-              <h2 className="text-gray-900 font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px,3.5vw,38px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Structure</p>
+              <h2 className="text-gray-900 font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3.5vw,38px)" }}>
                 Organisation des Services
               </h2>
-              <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mx-auto mt-4" />
+              <div className="w-10 h-[3px] bg-[#006c36] rounded mx-auto mt-4" />
             </div>
 
             {/* Organigramme visuel */}
             <div className="flex flex-col items-center gap-0">
 
               {/* DIRECTION */}
-              <div className="bg-[#0a2e14] text-white rounded-2xl px-8 py-5 text-center w-full max-w-xs shadow-lg border border-[#1e5d2e]/30">
-                <div className="w-10 h-10 rounded-full bg-[#1e5d2e] flex items-center justify-center mx-auto mb-3">
+              <div className="bg-[#004824] text-white rounded-2xl px-8 py-5 text-center w-full max-w-xs shadow-lg border border-[#006c36]/30">
+                <div className="w-10 h-10 rounded-full bg-[#006c36] flex items-center justify-center mx-auto mb-3">
                   <HardHat size={18} className="text-white" />
                 </div>
                 <p className="text-[#7ddc9e] text-[10px] font-semibold tracking-[3px] uppercase mb-1">Direction</p>
-                <h3 className="text-white font-black text-base leading-tight" style={{ fontFamily: "var(--font-playfair)" }}>
+                <h3 className="text-white font-semibold text-base leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
                   Direction des Travaux<br />et Constructions
                 </h3>
               </div>
 
               {/* Ligne verticale + branche horizontale */}
               <div className="flex flex-col items-center">
-                <div className="w-[2px] h-8 bg-[#1e5d2e]/40" />
+                <div className="w-[2px] h-8 bg-[#006c36]/40" />
                 <div className="relative w-full max-w-2xl flex justify-center">
-                  <div className="absolute top-0 left-1/4 right-1/4 h-[2px] bg-[#1e5d2e]/40" />
+                  <div className="absolute top-0 left-1/4 right-1/4 h-[2px] bg-[#006c36]/40" />
                 </div>
               </div>
 
@@ -342,46 +342,46 @@ export default function ZohHenanConstructionPage() {
 
                 {/* VRD */}
                 <div className="flex flex-col items-center gap-0">
-                  <div className="w-[2px] h-8 bg-[#1e5d2e]/40" />
-                  <div className="bg-gray-50 border-2 border-[#1e5d2e]/40 rounded-2xl px-6 py-5 text-center w-full">
-                    <div className="w-10 h-10 rounded-full bg-[#1e5d2e]/15 border border-[#1e5d2e]/40 flex items-center justify-center mx-auto mb-3">
-                      <Droplets size={18} className="text-[#1e5d2e]" />
+                  <div className="w-[2px] h-8 bg-[#006c36]/40" />
+                  <div className="bg-gray-50 border-2 border-[#006c36]/40 rounded-2xl px-6 py-5 text-center w-full">
+                    <div className="w-10 h-10 rounded-full bg-[#006c36]/15 border border-[#006c36]/40 flex items-center justify-center mx-auto mb-3">
+                      <Droplets size={18} className="text-[#006c36]" />
                     </div>
-                    <p className="text-[#1e5d2e] text-[10px] font-semibold tracking-[3px] uppercase mb-1">Responsable</p>
-                    <h3 className="text-gray-900 font-bold text-sm leading-tight" style={{ fontFamily: "var(--font-playfair)" }}>
+                    <p className="text-[#006c36] text-[10px] font-semibold tracking-[3px] uppercase mb-1">Responsable</p>
+                    <h3 className="text-gray-900 font-bold text-sm leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
                       Travaux Publics & VRD
                     </h3>
                   </div>
                   {/* Assistant VRD — même style */}
-                  <div className="w-[2px] h-6 bg-[#1e5d2e]/30" />
-                  <div className="bg-gray-50 border-2 border-[#1e5d2e]/40 rounded-2xl px-6 py-4 text-center w-full">
-                    <div className="w-8 h-8 rounded-full bg-[#1e5d2e]/15 border border-[#1e5d2e]/40 flex items-center justify-center mx-auto mb-2">
-                      <Droplets size={14} className="text-[#1e5d2e]" />
+                  <div className="w-[2px] h-6 bg-[#006c36]/30" />
+                  <div className="bg-gray-50 border-2 border-[#006c36]/40 rounded-2xl px-6 py-4 text-center w-full">
+                    <div className="w-8 h-8 rounded-full bg-[#006c36]/15 border border-[#006c36]/40 flex items-center justify-center mx-auto mb-2">
+                      <Droplets size={14} className="text-[#006c36]" />
                     </div>
-                    <p className="text-[#1e5d2e] text-[10px] font-semibold tracking-[3px] uppercase mb-0.5">Assistant</p>
+                    <p className="text-[#006c36] text-[10px] font-semibold tracking-[3px] uppercase mb-0.5">Assistant</p>
                     <p className="text-gray-700 text-xs font-bold">VRD</p>
                   </div>
                 </div>
 
                 {/* BÂTIMENTS */}
                 <div className="flex flex-col items-center gap-0">
-                  <div className="w-[2px] h-8 bg-[#1e5d2e]/40" />
-                  <div className="bg-gray-50 border-2 border-[#1e5d2e]/40 rounded-2xl px-6 py-5 text-center w-full">
-                    <div className="w-10 h-10 rounded-full bg-[#1e5d2e]/15 border border-[#1e5d2e]/40 flex items-center justify-center mx-auto mb-3">
-                      <Building2 size={18} className="text-[#1e5d2e]" />
+                  <div className="w-[2px] h-8 bg-[#006c36]/40" />
+                  <div className="bg-gray-50 border-2 border-[#006c36]/40 rounded-2xl px-6 py-5 text-center w-full">
+                    <div className="w-10 h-10 rounded-full bg-[#006c36]/15 border border-[#006c36]/40 flex items-center justify-center mx-auto mb-3">
+                      <Building2 size={18} className="text-[#006c36]" />
                     </div>
-                    <p className="text-[#1e5d2e] text-[10px] font-semibold tracking-[3px] uppercase mb-1">Responsable</p>
-                    <h3 className="text-gray-900 font-bold text-sm leading-tight" style={{ fontFamily: "var(--font-playfair)" }}>
+                    <p className="text-[#006c36] text-[10px] font-semibold tracking-[3px] uppercase mb-1">Responsable</p>
+                    <h3 className="text-gray-900 font-bold text-sm leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
                       Travaux Bâtiments
                     </h3>
                   </div>
                   {/* Assistant Bâtiments — même style */}
-                  <div className="w-[2px] h-6 bg-[#1e5d2e]/30" />
-                  <div className="bg-gray-50 border-2 border-[#1e5d2e]/40 rounded-2xl px-6 py-4 text-center w-full">
-                    <div className="w-8 h-8 rounded-full bg-[#1e5d2e]/15 border border-[#1e5d2e]/40 flex items-center justify-center mx-auto mb-2">
-                      <Building2 size={14} className="text-[#1e5d2e]" />
+                  <div className="w-[2px] h-6 bg-[#006c36]/30" />
+                  <div className="bg-gray-50 border-2 border-[#006c36]/40 rounded-2xl px-6 py-4 text-center w-full">
+                    <div className="w-8 h-8 rounded-full bg-[#006c36]/15 border border-[#006c36]/40 flex items-center justify-center mx-auto mb-2">
+                      <Building2 size={14} className="text-[#006c36]" />
                     </div>
-                    <p className="text-[#1e5d2e] text-[10px] font-semibold tracking-[3px] uppercase mb-0.5">Assistant</p>
+                    <p className="text-[#006c36] text-[10px] font-semibold tracking-[3px] uppercase mb-0.5">Assistant</p>
                     <p className="text-gray-700 text-xs font-bold">Bâtiments</p>
                   </div>
                 </div>
@@ -394,11 +394,11 @@ export default function ZohHenanConstructionPage() {
         <section className="py-24 px-6 sm:px-12 lg:px-20 bg-gray-950">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-14">
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Sur le terrain</p>
-              <h2 className="text-white font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px,3.5vw,38px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Sur le terrain</p>
+              <h2 className="text-white font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3.5vw,38px)" }}>
                 Nos Réalisations
               </h2>
-              <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mx-auto mt-4" />
+              <div className="w-10 h-[3px] bg-[#006c36] rounded mx-auto mt-4" />
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {galerieBatiment.map((img, i) => (
@@ -434,12 +434,12 @@ export default function ZohHenanConstructionPage() {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-[#0a2e14]/88" />
+          <div className="absolute inset-0 bg-[#004824]/88" />
           <div className="absolute inset-0 opacity-[0.04]"
             style={{ backgroundImage: "repeating-linear-gradient(45deg,white 0,white 1px,transparent 0,transparent 40px)" }} />
           <div className="relative max-w-4xl mx-auto text-center">
-            <HardHat size={40} strokeWidth={1.5} className="text-[#1e5d2e] mx-auto mb-5" />
-            <h2 className="text-white font-black mb-4" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(22px,3vw,34px)" }}>
+            <HardHat size={40} strokeWidth={1.5} className="text-[#006c36] mx-auto mb-5" />
+            <h2 className="text-white font-semibold mb-4" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(22px,3vw,34px)" }}>
               Une logistique intégrée et performante
             </h2>
             <p className="text-white/70 text-[15px] leading-relaxed max-w-2xl mx-auto">
@@ -452,19 +452,19 @@ export default function ZohHenanConstructionPage() {
         <section className="py-20 px-6 sm:px-12 lg:px-20 bg-white">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Une alliance d'excellence</p>
-              <h2 className="text-gray-900 font-black" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px,3.5vw,38px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Une alliance d'excellence</p>
+              <h2 className="text-gray-900 font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3.5vw,38px)" }}>
                 Nos Partenaires Techniques
               </h2>
-              <div className="w-10 h-[3px] bg-[#1e5d2e] rounded mx-auto mt-4 mb-4" />
+              <div className="w-10 h-[3px] bg-[#006c36] rounded mx-auto mt-4 mb-4" />
               <p className="text-gray-500 text-sm max-w-xl mx-auto">Chaque projet est conçu et réalisé grâce à l'expertise des meilleurs spécialistes.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {partenaires.map((p, i) => (
-                <div key={i} className="bg-gray-50 rounded-xl p-6 border border-gray-100 text-center hover:border-[#1e5d2e]/30 hover:shadow-sm transition-all duration-300">
-                  <div className="w-10 h-10 rounded-full bg-[#1e5d2e] text-white font-black text-sm flex items-center justify-center mx-auto mb-4"
-                    style={{ fontFamily: "var(--font-playfair)" }}>0{i + 1}</div>
-                  <h3 className="text-gray-900 font-bold text-sm mb-2" style={{ fontFamily: "var(--font-playfair)" }}>{p.nom}</h3>
+                <div key={i} className="bg-gray-50 rounded-xl p-6 border border-gray-100 text-center hover:border-[#006c36]/30 hover:shadow-sm transition-all duration-300">
+                  <div className="w-10 h-10 rounded-full bg-[#006c36] text-white font-semibold text-sm flex items-center justify-center mx-auto mb-4"
+                    style={{ fontFamily: "var(--font-heading)" }}>0{i + 1}</div>
+                  <h3 className="text-gray-900 font-bold text-sm mb-2" style={{ fontFamily: "var(--font-heading)" }}>{p.nom}</h3>
                   <p className="text-gray-400 text-xs leading-relaxed">{p.role}</p>
                 </div>
               ))}
@@ -476,30 +476,30 @@ export default function ZohHenanConstructionPage() {
         <section className="py-20 px-6 sm:px-12 lg:px-20 bg-gray-50">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Court terme</p>
-              <h2 className="text-gray-900 font-black mb-6 leading-tight"
-                style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(20px,2.5vw,30px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Court terme</p>
+              <h2 className="text-gray-900 font-semibold mb-6 leading-tight"
+                style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(20px,2.5vw,30px)" }}>
                 Nos Objectifs Immédiats
               </h2>
               <ul className="space-y-3">
                 {objectifsCourt.map((o, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={17} className="text-[#1e5d2e] mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 size={17} className="text-[#006c36] mt-0.5 flex-shrink-0" />
                     <span className="text-gray-600 text-sm leading-relaxed">{o}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="text-[#1e5d2e] text-xs font-semibold tracking-[4px] uppercase mb-3">Moyen & long terme</p>
-              <h2 className="text-gray-900 font-black mb-6 leading-tight"
-                style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(20px,2.5vw,30px)" }}>
+              <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Moyen & long terme</p>
+              <h2 className="text-gray-900 font-semibold mb-6 leading-tight"
+                style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(20px,2.5vw,30px)" }}>
                 Notre Vision Stratégique
               </h2>
               <ul className="space-y-3">
                 {objectifsLong.map((o, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={17} className="text-[#1e5d2e] mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 size={17} className="text-[#006c36] mt-0.5 flex-shrink-0" />
                     <span className="text-gray-600 text-sm leading-relaxed">{o}</span>
                   </li>
                 ))}
@@ -510,8 +510,8 @@ export default function ZohHenanConstructionPage() {
 
         {/* ── CTA ──────────────────────────────────────────────────── */}
         <section className="bg-white border-t border-gray-100 py-16 px-6 text-center">
-          <h2 className="text-gray-900 font-black mb-3"
-            style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(22px,3vw,34px)" }}>
+          <h2 className="text-gray-900 font-semibold mb-3"
+            style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(22px,3vw,34px)" }}>
             Un projet de construction en tête ?
           </h2>
           <p className="text-gray-500 text-sm mb-8 max-w-md mx-auto">
@@ -519,12 +519,12 @@ export default function ZohHenanConstructionPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/contact"
-              className="inline-flex items-center gap-2 bg-[#1e5d2e] hover:bg-[#163f20] text-white font-bold px-8 py-4 rounded text-sm transition-colors duration-200">
+              className="inline-flex items-center gap-2 bg-[#006c36] hover:bg-[#004824] text-white font-bold px-8 py-4 rounded text-sm transition-colors duration-200">
               <Wrench size={16} />
               Nous contacter
             </Link>
             <Link href="/mission"
-              className="inline-flex items-center gap-2 border-2 border-[#1e5d2e] text-[#1e5d2e] hover:bg-[#1e5d2e] hover:text-white font-bold px-8 py-4 rounded text-sm transition-all duration-200">
+              className="inline-flex items-center gap-2 border-2 border-[#006c36] text-[#006c36] hover:bg-[#006c36] hover:text-white font-bold px-8 py-4 rounded text-sm transition-all duration-200">
               <Building2 size={16} />
               Notre Mission
             </Link>

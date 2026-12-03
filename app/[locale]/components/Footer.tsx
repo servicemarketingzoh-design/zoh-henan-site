@@ -34,12 +34,14 @@ export default function Footer() {
               { href: "/mission", label: "Chez Zoh" },
               { href: "/proprietes", label: "Nos Propriétés" },
               { href: "/galerie", label: "Galerie" },
+              { href: "/actualites", label: "Actualités" },
               { href: "/blog", label: "Blog" },
+              { href: "/faq", label: "FAQ" },
               { href: "/partenaires", label: "Partenaires" },
               { href: "/contact", label: "Contact" },
             ].map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-gray-400 text-sm hover:text-[#1e5d2e] transition-colors duration-200">
+                <Link href={link.href} className="text-gray-400 text-sm hover:text-[#006c36] transition-colors duration-200">
                   {link.label}
                 </Link>
               </li>
@@ -52,17 +54,17 @@ export default function Footer() {
           <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact</h4>
           <ul className="space-y-3">
             <li className="flex items-start gap-2 text-gray-400 text-sm">
-              <Phone size={15} className="text-[#1e5d2e] mt-0.5 shrink-0" />
+              <Phone size={15} className="text-[#006c36] mt-0.5 shrink-0" />
               <span>(+225) 27 22 49 67 39<br />(+225) 07 16 17 17 17</span>
             </li>
             <li className="flex items-start gap-2 text-gray-400 text-sm">
-              <Mail size={15} className="text-[#1e5d2e] mt-0.5 shrink-0" />
-              <a href="mailto:contact@zoh-henan.com" className="hover:text-[#1e5d2e] transition-colors">
+              <Mail size={15} className="text-[#006c36] mt-0.5 shrink-0" />
+              <a href="mailto:contact@zoh-henan.com" className="hover:text-[#006c36] transition-colors">
                 contact@zoh-henan.com
               </a>
             </li>
             <li className="flex items-start gap-2 text-gray-400 text-sm">
-              <MapPin size={15} className="text-[#1e5d2e] mt-0.5 shrink-0" />
+              <MapPin size={15} className="text-[#006c36] mt-0.5 shrink-0" />
               <span>Abidjan, Cocody<br />Faya-Cité SIR</span>
             </li>
           </ul>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Clock, CalendarDays, MessageCircle } from "lucide-react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import Header from "../../components/Header";
 import FloatingButtons from "../../components/FloatingButtons";
 import Footer from "../../components/Footer";
-import { blogPosts, getBlogPost } from "@/lib/blog";
+import { blogPosts, getBlogPost, type BlogBlock } from "@/lib/blog";
 
 const BASE_URL = "https://www.zoh-henan.com";
 
@@ -22,8 +23,78 @@ export async function generateMetadata({
     title: `${post.title} | Blog Zoh-Henan Immobilier`,
     description: post.excerpt,
     alternates: { canonical: `${BASE_URL}/${locale}/blog/${slug}` },
-    openGraph: { title: post.title, description: post.excerpt, images: [`${BASE_URL}${post.image}`] },
+    openGraph: { title: post.title, description: post.excerpt, images: [`${BASE_URL}${encodeURI(post.image)}`] },
   };
+}
+
+// **texte** -> gras
+function rich(text: string): ReactNode[] {
+  return text.split(/(\*\*.*?\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-semibold text-gray-900">{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  );
+}
+
+function Block({ block }: { block: BlogBlock }) {
+  switch (block.type) {
+    case "lead":
+      return (
+        <p className="text-gray-900 text-[26px] leading-snug mb-10" style={{ fontFamily: "var(--font-heading)" }}>
+          {rich(block.text)}
+        </p>
+      );
+    case "h2":
+      return (
+        <h2 className="text-gray-900 text-[32px] font-semibold leading-tight mt-16 mb-5" style={{ fontFamily: "var(--font-heading)" }}>
+          {block.text}
+        </h2>
+      );
+    case "list":
+      return (
+        <ul className="space-y-3 mb-8">
+          {block.items.map((item, i) => (
+            <li key={i} className="flex gap-4 text-gray-600 text-[16px] leading-[1.85]">
+              <span className="mt-[13px] w-1.5 h-1.5 rounded-full bg-[#006c36] flex-shrink-0" />
+              <span>{rich(item)}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "table":
+      return (
+        <div className="my-10 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[14px]">
+            <thead>
+              <tr className="border-b border-gray-200">
+                {block.head.map((h) => (
+                  <th key={h} className="py-3 pr-6 text-[11px] font-medium tracking-[0.2em] uppercase text-[#006c36]">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row[0]} className="border-b border-gray-100 align-top">
+                  <td className="py-4 pr-6 font-medium text-gray-900 whitespace-nowrap">{row[0]}</td>
+                  <td className="py-4 pr-6 text-gray-500">{row[1]}</td>
+                  <td className="py-4 text-gray-600 leading-relaxed">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case "quote":
+      return (
+        <blockquote className="my-12 border-l-2 border-[#006c36] pl-6 text-gray-900 text-[26px] leading-snug italic" style={{ fontFamily: "var(--font-heading)" }}>
+          {block.text}
+        </blockquote>
+      );
+    default:
+      return <p className="text-gray-600 text-[16px] leading-[1.85] mb-6">{rich(block.text)}</p>;
+  }
 }
 
 export default async function BlogPostPage({
@@ -31,73 +102,65 @@ export default async function BlogPostPage({
 }: {
   params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
 
   const related = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: [`${BASE_URL}${encodeURI(post.image)}`],
+    author: { "@type": "Organization", name: "Zoh-Henan Immobilier" },
+    publisher: { "@type": "Organization", name: "Zoh-Henan Immobilier", logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` } },
+    mainEntityOfPage: `${BASE_URL}/${locale}/blog/${slug}`,
+  };
+
   return (
     <>
       <Header />
       <FloatingButtons />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <main className="min-h-screen pt-[70px] bg-white">
 
         {/* EN-TÊTE */}
-        <section className="bg-[#f6f8f6] pt-14 pb-10 px-6 sm:px-8">
-          <div className="max-w-3xl mx-auto">
-            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e5d2e] hover:gap-2.5 transition-all mb-8">
-              <ArrowLeft size={16} /> Retour au blog
-            </Link>
-            <span className="block text-[#1e5d2e] text-xs font-bold uppercase tracking-[3px] mb-4">{post.category}</span>
-            <h1 className="text-gray-900 font-black leading-tight mb-6" style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(28px,4.5vw,46px)" }}>
-              {post.title}
-            </h1>
-            <p className="text-gray-500 text-lg leading-relaxed mb-8">{post.excerpt}</p>
-            <div className="flex flex-wrap items-center gap-5 text-sm text-gray-500">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center overflow-hidden">
-                  <Image src="/images/logo.png" alt="" width={36} height={36} className="object-contain p-1" />
-                </div>
-                <span className="font-semibold text-gray-800">{post.author}</span>
-              </div>
-              <span className="flex items-center gap-1.5"><CalendarDays size={15} />{post.date}</span>
-              <span className="flex items-center gap-1.5"><Clock size={15} />{post.readingTime} min de lecture</span>
-            </div>
-          </div>
-        </section>
+        <header className="max-w-3xl mx-auto px-6 sm:px-8 pt-16 pb-12">
+          <Link href={`/${locale}/blog`} className="inline-flex items-center gap-2 text-[13px] text-gray-500 hover:text-[#006c36] transition-colors mb-12">
+            <ArrowLeft size={15} /> Retour au blog
+          </Link>
+          <p className="text-[#006c36] text-[11px] font-medium tracking-[0.3em] uppercase mb-5">{post.category}</p>
+          <h1 className="text-gray-900 font-semibold leading-[1.1] mb-8" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(34px,5vw,54px)" }}>
+            {post.title}
+          </h1>
+          <p className="text-[13px] text-gray-400">
+            {post.author} · {post.date} · {post.readingTime} min de lecture
+          </p>
+        </header>
 
         {/* IMAGE */}
-        <div className="px-6 sm:px-8 -mb-2">
-          <div className="relative max-w-5xl mx-auto aspect-[16/8] rounded-3xl overflow-hidden -mt-1 shadow-xl">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8">
+          <div className="relative aspect-[16/8] rounded-2xl overflow-hidden bg-gray-100">
             <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
           </div>
         </div>
 
         {/* CONTENU */}
-        <article className="max-w-3xl mx-auto px-6 sm:px-8 py-16">
-          {post.sections.map((section) => (
-            <section key={section.heading} className="mb-10">
-              <h2 className="text-gray-900 font-bold text-2xl mb-4" style={{ fontFamily: "var(--font-playfair)" }}>
-                {section.heading}
-              </h2>
-              {section.paragraphs.map((p, i) => (
-                <p key={i} className="text-gray-600 text-[16.5px] leading-[1.85] mb-4">{p}</p>
-              ))}
-            </section>
-          ))}
+        <article className="max-w-[680px] mx-auto px-6 sm:px-8 py-20">
+          {post.blocks.map((block, i) => <Block key={i} block={block} />)}
 
-          {/* Encadré contact */}
-          <aside className="mt-14 rounded-2xl border border-[#1e5d2e]/20 bg-[#1e5d2e]/5 p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <aside className="mt-16 pt-10 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
-              <p className="text-gray-900 font-bold text-lg mb-1" style={{ fontFamily: "var(--font-playfair)" }}>Un projet immobilier en tête ?</p>
-              <p className="text-gray-500 text-sm">Nos conseillers vous accompagnent gratuitement, de la visite à la remise des clés.</p>
+              <p className="text-gray-900 text-2xl font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>Visiter nos villas à Bingerville</p>
+              <p className="text-gray-500 text-sm">Nos conseillers vous accompagnent, de la visite à la remise des clés.</p>
             </div>
             <a
               href="https://wa.me/2250716171717"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#1e5d2e] hover:bg-[#163f20] text-white text-sm font-bold px-5 py-3 transition-colors"
+              className="flex-shrink-0 inline-flex items-center gap-2 rounded-full bg-[#006c36] hover:bg-[#004824] text-white text-sm font-medium px-6 py-3 transition-colors"
             >
               <MessageCircle size={16} /> Parler à un conseiller
             </a>
@@ -105,25 +168,23 @@ export default async function BlogPostPage({
         </article>
 
         {/* À LIRE AUSSI */}
-        <section className="bg-[#f6f8f6] py-20 px-6 sm:px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-gray-900 font-black text-2xl sm:text-3xl mb-10" style={{ fontFamily: "var(--font-playfair)" }}>À lire aussi</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {related.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition-shadow">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image src={p.image} alt={p.title} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                  <div className="p-5">
-                    <span className="text-[#1e5d2e] text-[11px] font-bold uppercase tracking-wider">{p.category}</span>
-                    <h3 className="text-gray-900 font-bold leading-snug mt-2 mb-3 group-hover:text-[#1e5d2e] transition-colors" style={{ fontFamily: "var(--font-playfair)" }}>{p.title}</h3>
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e5d2e]">Lire <ArrowRight size={14} /></span>
-                  </div>
-                </Link>
-              ))}
+        {related.length > 0 && (
+          <section className="border-t border-gray-100 py-20 px-6 sm:px-8">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="text-gray-900 text-3xl font-semibold mb-10" style={{ fontFamily: "var(--font-heading)" }}>À lire aussi</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {related.map((p) => (
+                  <Link key={p.slug} href={`/${locale}/blog/${p.slug}`} className="group">
+                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 mb-4">
+                      <Image src={p.image} alt={p.title} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                    </div>
+                    <h3 className="text-gray-900 text-xl font-semibold leading-snug group-hover:text-[#006c36] transition-colors" style={{ fontFamily: "var(--font-heading)" }}>{p.title}</h3>
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
       </main>
       <Footer />
     </>

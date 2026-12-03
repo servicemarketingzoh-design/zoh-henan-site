@@ -58,7 +58,7 @@ export default function CitePrestigePage() {
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#1e5d2e]" />
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#006c36]" />
           <div className="relative max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -66,18 +66,18 @@ export default function CitePrestigePage() {
                 <span className="text-white/30 text-xs">›</span>
                 <span className="text-white text-xs font-semibold">Cité Prestige</span>
               </div>
-              <h1 className="text-white font-black leading-tight mb-3"
-                style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(28px,4vw,50px)" }}>
+              <h1 className="text-white font-semibold leading-tight mb-3"
+                style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,50px)" }}>
                 Cité Prestige<br />ZOH-HENAN
               </h1>
               <div className="flex items-center gap-2 text-white/70 text-sm">
-                <MapPin size={14} className="text-[#1e5d2e]" />
+                <MapPin size={14} className="text-[#006c36]" />
                 Bingerville, Abidjan — 31 hectares · 619 villas
               </div>
             </div>
             {count > 0 && (
               <Link href="/panier"
-                className="inline-flex items-center gap-2 bg-[#1e5d2e] hover:bg-[#163f20] text-white font-bold px-5 py-3 rounded-xl text-sm transition-colors duration-200 flex-shrink-0">
+                className="inline-flex items-center gap-2 bg-[#006c36] hover:bg-[#004824] text-white font-bold px-5 py-3 rounded-xl text-sm transition-colors duration-200 flex-shrink-0">
                 <ShoppingBag size={16} />
                 Ma sélection ({count})
               </Link>
@@ -96,7 +96,7 @@ export default function CitePrestigePage() {
                   onClick={() => setFiltre(f)}
                   className={`px-4 py-2 rounded-full text-sm font-bold tracking-wide transition-all duration-200 ${
                     filtre === f
-                      ? "bg-[#1e5d2e] text-white"
+                      ? "bg-[#006c36] text-white"
                       : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                   }`}
                 >
@@ -109,7 +109,7 @@ export default function CitePrestigePage() {
             <select
               value={standing}
               onChange={(e) => setStanding(e.target.value)}
-              className="text-sm font-semibold text-gray-500 bg-gray-100 border-none rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1e5d2e]/30"
+              className="text-sm font-semibold text-gray-500 bg-gray-100 border-none rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#006c36]/30"
             >
               {standings.map((s) => <option key={s}>{s}</option>)}
             </select>
@@ -128,7 +128,7 @@ export default function CitePrestigePage() {
                   const enPanier = isInCart(villa.slug);
                   return (
                     <div key={villa.slug}
-                      className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:border-[#1e5d2e]/20 transition-all duration-300">
+                      className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:border-[#006c36]/20 transition-all duration-300">
 
                       {/* Photo */}
                       <div className="relative aspect-[4/3] overflow-hidden">
@@ -143,7 +143,7 @@ export default function CitePrestigePage() {
                         {/* Badges */}
                         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                           <span className={`text-xs font-bold px-3 py-1 rounded-full text-white ${
-                            villa.standing === "Haut" ? "bg-[#1e5d2e]" :
+                            villa.standing === "Haut" ? "bg-[#006c36]" :
                             villa.standing === "Bon" ? "bg-[#1a6b8a]" : "bg-gray-500"
                           }`}>
                             {villa.standing} Standing
@@ -158,7 +158,7 @@ export default function CitePrestigePage() {
                         <button
                           onClick={() => enPanier ? remove(villa.slug) : add({ slug: villa.slug, titre: villa.titre, type: villa.type, prix: villa.prix, photo: villa.photos[0] })}
                           className={`absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-all duration-200 ${
-                            enPanier ? "bg-[#1e5d2e] text-white" : "bg-white text-gray-400 hover:text-[#1e5d2e]"
+                            enPanier ? "bg-[#006c36] text-white" : "bg-white text-gray-400 hover:text-[#006c36]"
                           }`}
                         >
                           {enPanier ? <Check size={16} /> : <Heart size={16} />}
@@ -168,13 +168,13 @@ export default function CitePrestigePage() {
                       {/* Infos */}
                       <div className="p-5">
                         <div className="mb-2">
-                          <p className="text-[#1e5d2e] text-xs font-bold uppercase tracking-widest mb-1">{typeLabels[villa.type] ?? villa.type} · {villa.niveaux}</p>
-                          <h3 className="text-gray-900 font-black text-xl leading-tight"
-                            style={{ fontFamily: "var(--font-playfair)" }}>{villa.titre}</h3>
+                          <p className="text-[#006c36] text-xs font-bold uppercase tracking-widest mb-1">{typeLabels[villa.type] ?? villa.type} · {villa.niveaux}</p>
+                          <h3 className="text-gray-900 font-semibold text-xl leading-tight"
+                            style={{ fontFamily: "var(--font-heading)" }}>{villa.titre}</h3>
                         </div>
 
                         {/* Prix */}
-                        <div className="text-[#1e5d2e] font-black text-xl mb-3" style={{ fontFamily: "var(--font-playfair)" }}>
+                        <div className="text-[#006c36] font-semibold text-xl mb-3" style={{ fontFamily: "var(--font-heading)" }}>
                           {formatPrix(villa.prix)}
                           <span className="text-gray-400 text-sm font-normal ml-1">*</span>
                         </div>
@@ -190,15 +190,15 @@ export default function CitePrestigePage() {
                         {/* Actions */}
                         <div className="flex gap-2">
                           <Link href={`/proprietes/cite-prestige/${villa.slug}`}
-                            className="flex-1 text-center bg-[#1e5d2e] hover:bg-[#163f20] text-white font-bold py-3 rounded-xl text-sm transition-colors duration-200">
+                            className="flex-1 text-center bg-[#006c36] hover:bg-[#004824] text-white font-bold py-3 rounded-xl text-sm transition-colors duration-200">
                             Voir les détails
                           </Link>
                           <button
                             onClick={() => enPanier ? remove(villa.slug) : add({ slug: villa.slug, titre: villa.titre, type: villa.type, prix: villa.prix, photo: villa.photos[0] })}
                             className={`px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 border ${
                               enPanier
-                                ? "bg-[#1e5d2e]/10 border-[#1e5d2e]/30 text-[#1e5d2e]"
-                                : "border-gray-200 text-gray-400 hover:border-[#1e5d2e]/40 hover:text-[#1e5d2e]"
+                                ? "bg-[#006c36]/10 border-[#006c36]/30 text-[#006c36]"
+                                : "border-gray-200 text-gray-400 hover:border-[#006c36]/40 hover:text-[#006c36]"
                             }`}
                           >
                             {enPanier ? "✓" : "+"}
@@ -222,7 +222,7 @@ export default function CitePrestigePage() {
         {count > 0 && (
           <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40">
             <Link href="/panier"
-              className="inline-flex items-center gap-3 bg-[#0a2e14] text-white font-bold px-7 py-4 rounded-2xl shadow-2xl text-sm hover:bg-[#1e5d2e] transition-colors duration-200">
+              className="inline-flex items-center gap-3 bg-[#004824] text-white font-bold px-7 py-4 rounded-2xl shadow-2xl text-sm hover:bg-[#006c36] transition-colors duration-200">
               <ShoppingBag size={18} />
               {count} villa{count > 1 ? "s" : ""} sélectionnée{count > 1 ? "s" : ""} — Voir ma sélection
               <ArrowRight size={16} />

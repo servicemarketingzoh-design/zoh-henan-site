@@ -26,17 +26,17 @@ export default function FaqPanel({ onClose, onOpenChat }: { onClose: () => void;
       className="zh-panel-in fixed z-[10000] inset-3 top-[84px] sm:inset-auto sm:bottom-8 sm:right-[92px] sm:w-[390px] sm:h-[min(620px,calc(100vh-130px))] flex flex-col rounded-[28px] overflow-hidden isolate
         bg-white/45 backdrop-blur-2xl backdrop-saturate-150
         border border-white/60 ring-1 ring-black/5
-        shadow-[0_30px_80px_-20px_rgba(10,46,20,0.45),inset_0_1px_0_rgba(255,255,255,0.7)]"
+        shadow-[0_30px_80px_-20px_rgba(0,72,36,0.45),inset_0_1px_0_rgba(255,255,255,0.7)]"
     >
       {/* Reflets colorés derrière le verre */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#1e5d2e]/30 blur-3xl" />
+        <div className="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#006c36]/30 blur-3xl" />
         <div className="absolute top-1/3 -right-24 w-64 h-64 rounded-full bg-[#4ade80]/20 blur-3xl" />
-        <div className="absolute -bottom-20 left-10 w-64 h-64 rounded-full bg-[#1e5d2e]/20 blur-3xl" />
+        <div className="absolute -bottom-20 left-10 w-64 h-64 rounded-full bg-[#006c36]/20 blur-3xl" />
       </div>
 
       {/* En-tête */}
-      <div className="relative px-5 pt-5 pb-6 bg-gradient-to-br from-[#0a2e14]/85 via-[#154522]/80 to-[#1e5d2e]/75 backdrop-blur-xl border-b border-white/15 text-white flex-shrink-0">
+      <div className="relative px-5 pt-5 pb-6 bg-gradient-to-br from-[#006c36]/85 via-[#0a7a3e]/80 to-[#1d8a4c]/75 backdrop-blur-xl border-b border-white/15 text-white flex-shrink-0">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
         <button
           onClick={onClose}
@@ -77,8 +77,8 @@ export default function FaqPanel({ onClose, onOpenChat }: { onClose: () => void;
               key={item.index}
               className={`rounded-2xl backdrop-blur-xl border transition-all ${
                 isOpen
-                  ? "bg-white/80 border-white shadow-[0_8px_24px_-10px_rgba(10,46,20,0.3)]"
-                  : "bg-white/55 border-white/80 shadow-[0_2px_10px_-4px_rgba(10,46,20,0.15)] hover:bg-white/70"
+                  ? "bg-white/80 border-white shadow-[0_8px_24px_-10px_rgba(0,72,36,0.3)]"
+                  : "bg-white/55 border-white/80 shadow-[0_2px_10px_-4px_rgba(0,72,36,0.15)] hover:bg-white/70"
               }`}
             >
               <button
@@ -89,7 +89,7 @@ export default function FaqPanel({ onClose, onOpenChat }: { onClose: () => void;
                 <span className="text-[13.5px] font-semibold text-gray-900 leading-snug">{item.question}</span>
                 <ChevronDown
                   size={18}
-                  className={`text-[#1e5d2e] flex-shrink-0 mt-0.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  className={`text-[#006c36] flex-shrink-0 mt-0.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                 />
               </button>
               {isOpen && (
@@ -106,7 +106,7 @@ export default function FaqPanel({ onClose, onOpenChat }: { onClose: () => void;
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={onOpenChat}
-            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#1e5d2e] to-[#2b7a40] hover:from-[#163f20] hover:to-[#1e5d2e] border border-white/10 text-white text-[13px] font-semibold py-2.5 shadow-[0_6px_16px_-8px_rgba(30,93,46,0.8)] transition-colors"
+            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#006c36] to-[#0a8043] hover:from-[#004824] hover:to-[#006c36] border border-white/10 text-white text-[13px] font-semibold py-2.5 shadow-[0_6px_16px_-8px_rgba(0,108,54,0.8)] transition-colors"
           >
             <MessageCircle size={15} />
             Assistant
@@ -114,7 +114,7 @@ export default function FaqPanel({ onClose, onOpenChat }: { onClose: () => void;
           <Link
             href="/contact"
             onClick={onClose}
-            className="flex items-center justify-center rounded-xl bg-white/60 hover:bg-white/80 backdrop-blur-md border border-white/90 text-[#1e5d2e] text-[13px] font-semibold py-2.5 transition-colors"
+            className="flex items-center justify-center rounded-xl bg-white/60 hover:bg-white/80 backdrop-blur-md border border-white/90 text-[#006c36] text-[13px] font-semibold py-2.5 transition-colors"
           >
             Nous contacter
           </Link>
