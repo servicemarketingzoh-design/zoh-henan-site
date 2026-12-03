@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import Header from "../../components/Header";
 import FloatingButtons from "../../components/FloatingButtons";
 import Footer from "../../components/Footer";
@@ -106,7 +106,20 @@ export default async function BlogPostPage({
   const post = getBlogPost(slug);
   if (!post) notFound();
 
-  const related = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
+  // Article suivant : le prochain dans la liste (on revient au début en fin de liste).
+  const index = blogPosts.findIndex((p) => p.slug === slug);
+  const next = blogPosts.length > 1 ? blogPosts[(index + 1) % blogPosts.length] : null;
+  // Tant qu'il n'y a qu'un article, on propose de découvrir les villas.
+  const suggestion = next
+    ? { href: `/${locale}/blog/${next.slug}`, label: "Article suivant", title: next.title, text: next.excerpt, image: next.image, cta: "Lire l'article" }
+    : {
+        href: `/${locale}/proprietes/cite-prestige`,
+        label: "À découvrir ensuite",
+        title: "Les 5 villas de la Cité Prestige, de la Saphir à la Prestige",
+        text: "Plans, surfaces et prix de chaque modèle, en villa basse ou en duplex, à Bingerville.",
+        image: "/images/accueil/hero-slider/VILLAS Prestige 6P vue perspective.jpg",
+        cta: "Voir les villas",
+      };
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -167,24 +180,24 @@ export default async function BlogPostPage({
           </aside>
         </article>
 
-        {/* À LIRE AUSSI */}
-        {related.length > 0 && (
-          <section className="border-t border-gray-100 py-20 px-6 sm:px-8">
-            <div className="max-w-6xl mx-auto">
-              <h2 className="text-gray-900 text-3xl font-semibold mb-10" style={{ fontFamily: "var(--font-heading)" }}>À lire aussi</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {related.map((p) => (
-                  <Link key={p.slug} href={`/${locale}/blog/${p.slug}`} className="group">
-                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 mb-4">
-                      <Image src={p.image} alt={p.title} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-                    </div>
-                    <h3 className="text-gray-900 text-xl font-semibold leading-snug group-hover:text-[#006c36] transition-colors" style={{ fontFamily: "var(--font-heading)" }}>{p.title}</h3>
-                  </Link>
-                ))}
-              </div>
+        {/* À LIRE ENSUITE */}
+        <section className="border-t border-gray-100 bg-[#f4f8f5] py-20 px-6 sm:px-8">
+          <Link href={suggestion.href} className="group max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100">
+              <Image src={suggestion.image} alt={suggestion.title} fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-700" />
             </div>
-          </section>
-        )}
+            <div>
+              <p className="text-[#006c36] text-[11px] font-medium tracking-[0.3em] uppercase mb-4">{suggestion.label}</p>
+              <h2 className="text-gray-900 text-3xl font-semibold leading-snug mb-4 group-hover:text-[#006c36] transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
+                {suggestion.title}
+              </h2>
+              <p className="text-gray-500 text-[15px] leading-relaxed mb-6">{suggestion.text}</p>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#006c36]">
+                {suggestion.cta} <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </span>
+            </div>
+          </Link>
+        </section>
       </main>
       <Footer />
     </>

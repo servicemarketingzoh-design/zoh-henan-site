@@ -44,24 +44,24 @@ export default function ProprietesPage() {
       <main className="min-h-screen pt-[70px]">
 
         {/* ── HERO ─────────────────────────────────────────────────── */}
-        <section className="relative py-32 px-6 sm:px-12 overflow-hidden">
+        <section className="zh-on-dark relative py-32 px-6 sm:px-12 overflow-hidden">
           <Image
             src="/images/accueil/hero-slider/Perspective masse 01.jpg"
             alt="Nos Propriétés"
             fill priority quality={80}
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#006c36]" />
           <div className="relative max-w-4xl mx-auto">
-            <p className="text-[#006c36] text-xs font-semibold tracking-[5px] uppercase mb-5">Notre portefeuille</p>
+            <p className="text-[#006c36] text-sm font-semibold tracking-[5px] uppercase mb-5">Notre portefeuille</p>
             <h1 className="text-white font-semibold leading-tight mb-6"
               style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(34px,5.5vw,64px)" }}>
               Nos Propriétés
             </h1>
             <div className="w-14 h-[3px] bg-[#006c36] rounded mb-8" />
-            <p className="text-white/75 text-lg leading-relaxed max-w-2xl">
+            <p className="text-white/90 text-lg leading-relaxed max-w-2xl">
               Découvrez nos programmes immobiliers résidentiels — des villas de qualité dans des cadres de vie exceptionnels, avec tous les titres de propriété garantis.
             </p>
           </div>
@@ -82,9 +82,9 @@ export default function ProprietesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {projets.map((p) => (
                 <div key={p.slug}
-                  className={`group relative rounded-3xl overflow-hidden shadow-lg ${p.actif ? "cursor-pointer" : "cursor-default"}`}>
+                  className={`zh-on-dark group relative rounded-3xl overflow-hidden shadow-lg ${p.actif ? "cursor-pointer" : "cursor-default"}`}>
                   {/* Photo de fond */}
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative min-h-[600px] sm:min-h-[560px] overflow-hidden">
                     <Image
                       src={p.photo}
                       alt={p.nom}
@@ -92,7 +92,7 @@ export default function ProprietesPage() {
                       className={`object-cover transition-transform duration-700 ${p.actif ? "group-hover:scale-105" : "grayscale"}`}
                     />
                     {/* Dégradé */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
 
                     {/* Badge statut */}
                     <div className="absolute top-5 left-5">
@@ -107,11 +107,11 @@ export default function ProprietesPage() {
                     <div className="absolute bottom-0 left-0 right-0 p-7">
                       <div className="flex items-center gap-2 mb-2">
                         <MapPin size={13} className="text-[#006c36]" />
-                        <span className="text-white/70 text-xs">{p.lieu}</span>
+                        <span className="text-white/90 text-xs font-medium">{p.lieu}</span>
                       </div>
                       <h3 className="text-white font-semibold text-2xl mb-2"
                         style={{ fontFamily: "var(--font-heading)" }}>{p.nom}</h3>
-                      <p className="text-white/70 text-sm leading-relaxed mb-5 max-w-sm">{p.desc}</p>
+                      <p className="text-white/85 text-sm leading-relaxed mb-5 max-w-sm">{p.desc}</p>
 
                       {/* Stats */}
                       <div className="flex flex-wrap gap-4 mb-6">

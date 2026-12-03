@@ -61,7 +61,7 @@ function GaleriePopup({ images, titre, onClose }: GaleriePopupProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" />
       <div
-        className="relative bg-[#0a1a0e] rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden"
+        className="zh-on-dark relative bg-[#0a1a0e] rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
@@ -137,7 +137,7 @@ export default function ZohHenanConstructionPage() {
       <main className="min-h-screen pt-[70px]">
 
         {/* ── HERO CINÉMATIQUE ─────────────────────────────────────── */}
-        <section className="relative overflow-hidden" style={{ height: "80vh", minHeight: "500px" }}>
+        <section className="zh-on-dark relative overflow-hidden" style={{ height: "80vh", minHeight: "500px" }}>
           <Image
             src="/images/accueil/hero-slider/GUERITE ENTREE PRINCIPALE.jpg"
             alt="ZOH HENAN Construction"
@@ -220,7 +220,7 @@ export default function ZohHenanConstructionPage() {
         </section>
 
         {/* ── DEUX SERVICES CLIQUABLES ──────────────────────────────── */}
-        <section className="py-24 px-6 sm:px-12 lg:px-20 bg-gray-950">
+        <section className="zh-on-dark py-24 px-6 sm:px-12 lg:px-20 bg-gray-950">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Organisation</p>
@@ -391,7 +391,7 @@ export default function ZohHenanConstructionPage() {
         </section>
 
         {/* ── GALERIE PHOTOS CHANTIER ──────────────────────────────── */}
-        <section className="py-24 px-6 sm:px-12 lg:px-20 bg-gray-950">
+        <section className="zh-on-dark py-24 px-6 sm:px-12 lg:px-20 bg-gray-950">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-14">
               <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Sur le terrain</p>
@@ -426,7 +426,7 @@ export default function ZohHenanConstructionPage() {
         </section>
 
         {/* ── LOGISTIQUE ───────────────────────────────────────────── */}
-        <section className="relative py-24 px-6 sm:px-12 overflow-hidden">
+        <section className="zh-on-dark relative py-24 px-6 sm:px-12 overflow-hidden">
           <Image
             src="/images/zoh-henan-construction/vrd/4T5B0444.JPG"
             alt="Logistique chantier"

@@ -244,12 +244,12 @@ export default function Accueil() {
       </section>
 
       {/* NOS PROJETS */}
-      <section className="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 bg-gray-900">
+      <section className="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 bg-[#f4f8f5]">
         <div className="max-w-5xl mx-auto">
           {/* Titre section */}
           <div className="text-center mb-14">
             <p className="text-[#006c36] text-xs font-semibold tracking-[4px] uppercase mb-3">Ce que nous bâtissons</p>
-            <h2 className="text-white font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,4vw,42px)" }}>
+            <h2 className="text-gray-900 font-semibold" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(26px,4vw,42px)" }}>
               Nos Projets
             </h2>
             <div className="w-10 h-[3px] bg-[#006c36] rounded mx-auto mt-4" />
@@ -258,7 +258,7 @@ export default function Accueil() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
 
             {/* CITÉ PRESTIGE — carte principale (3/5) */}
-            <div className="lg:col-span-3 relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col justify-end group">
+            <div className="zh-on-dark lg:col-span-3 relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col justify-end group">
               <Image
                 src="/images/accueil/cite-prestige/GUERITE ENTREE PRINCIPALE.jpg"
                 alt="Cité Prestige Bingerville"
@@ -273,16 +273,16 @@ export default function Accueil() {
                   En cours
                 </span>
                 <h3 className="text-white font-semibold mb-2 leading-tight" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(24px,3vw,36px)" }}>
-                  Cité Prestige<br /><span className="text-[#006c36]">Bingerville</span>
+                  Cité Prestige<br /><span className="italic font-semibold text-[#006c36]">Bingerville</span>
                 </h3>
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed max-w-sm">
+                <p className="text-white/85 text-sm mb-4 leading-relaxed max-w-sm">
                   619+ villas sur 31 hectares aménagés. Le projet résidentiel le plus ambitieux de Côte d'Ivoire.
                 </p>
                 <div className="flex gap-4 mb-6">
                   {[{ val: "619+", label: "Villas" }, { val: "31ha", label: "Aménagés" }, { val: "120+", label: "Livrées" }].map((s) => (
                     <div key={s.label} className="text-center">
                       <div className="text-lg font-semibold text-[#006c36]" style={{ fontFamily: "var(--font-heading)" }}>{s.val}</div>
-                      <div className="text-gray-400 text-[9px] uppercase tracking-wider">{s.label}</div>
+                      <div className="text-white/70 text-[9px] uppercase tracking-wider">{s.label}</div>
                     </div>
                   ))}
                 </div>
@@ -293,7 +293,7 @@ export default function Accueil() {
             </div>
 
             {/* SONGON — carte "À venir" (2/5) */}
-            <div className="lg:col-span-2 relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col justify-end group">
+            <div className="zh-on-dark lg:col-span-2 relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col justify-end group">
               <img
                 src="/images/photo-1500382017468-9049fed747ef.jpeg"
                 alt="Projet Songon"
@@ -311,9 +311,9 @@ export default function Accueil() {
 
               <div className="relative z-10 p-8">
                 <h3 className="text-white font-semibold mb-2 leading-tight" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(22px,2.5vw,32px)" }}>
-                  Projet<br /><span className="text-yellow-400">Songon</span>
+                  Projet<br /><span className="italic font-semibold text-yellow-400">Songon</span>
                 </h3>
-                <p className="text-gray-400 text-sm mb-5 leading-relaxed">
+                <p className="text-white/80 text-sm mb-5 leading-relaxed">
                   Notre prochain grand projet résidentiel. Les détails seront révélés très prochainement.
                 </p>
                 <Link href="/contact" className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white px-6 py-3 rounded text-sm font-bold transition-colors duration-200">

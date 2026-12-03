@@ -50,27 +50,27 @@ export default function CitePrestigePage() {
       <main className="min-h-screen pt-[70px]">
 
         {/* ── HERO COMPACT ─────────────────────────────────────────── */}
-        <section className="relative py-20 px-6 sm:px-12 overflow-hidden">
+        <section className="zh-on-dark relative py-20 px-6 sm:px-12 overflow-hidden">
           <Image
             src="/images/accueil/hero-slider/VILLAS Prestige 6P vue perspective.jpg"
             alt="Cité Prestige"
             fill priority quality={80}
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#006c36]" />
           <div className="relative max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Link href="/proprietes" className="text-white/50 text-xs hover:text-white transition-colors">Propriétés</Link>
-                <span className="text-white/30 text-xs">›</span>
+                <Link href="/proprietes" className="text-white/80 text-xs hover:text-white transition-colors">Propriétés</Link>
+                <span className="text-white/60 text-xs">›</span>
                 <span className="text-white text-xs font-semibold">Cité Prestige</span>
               </div>
               <h1 className="text-white font-semibold leading-tight mb-3"
                 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(28px,4vw,50px)" }}>
                 Cité Prestige<br />ZOH-HENAN
               </h1>
-              <div className="flex items-center gap-2 text-white/70 text-sm">
+              <div className="flex items-center gap-2 text-white/90 text-sm">
                 <MapPin size={14} className="text-[#006c36]" />
                 Bingerville, Abidjan — 31 hectares · 619 villas
               </div>

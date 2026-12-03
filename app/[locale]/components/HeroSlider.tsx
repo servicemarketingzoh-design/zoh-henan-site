@@ -59,30 +59,30 @@ export default function HeroSlider() {
       ))}
 
       {/* OVERLAY */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/55 to-black/40 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/60 to-black/50 z-10" />
 
       {/* CONTENT */}
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pt-[70px]">
         <h1
-          className="text-white font-medium leading-[1.1] max-w-3xl mb-6"
+          className="text-white font-semibold leading-[1.1] max-w-3xl mb-6"
           style={{
             fontFamily: "var(--font-heading)",
-            fontSize: "clamp(32px, 4.6vw, 64px)",
-            textShadow: "0 4px 30px rgba(0,0,0,0.4)",
+            fontSize: "clamp(30px, 4.2vw, 58px)",
+            textShadow: "0 2px 24px rgba(0,0,0,0.55)",
           }}
         >
           <span
-            className="block font-medium uppercase tracking-[0.3em] text-white/85 mb-6"
+            className="block font-semibold uppercase tracking-[0.28em] text-white mb-6"
             style={{ fontFamily: "var(--font-body)", fontSize: "clamp(10px, 0.9vw, 12px)" }}
           >
-            Promoteur Immobilier à Abidjan · Villas à Bingerville
+            Promoteur Immobilier à Abidjan · Villas à <span className="normal-case italic tracking-[0.05em] text-[1.35em]" style={{ fontFamily: "var(--font-heading)" }}>Bingerville</span>
           </span>
           Construire aujourd&apos;hui,<br />
           pour loger la Côte d&apos;Ivoire de demain
         </h1>
 
         <p
-          className="text-white/90 max-w-2xl leading-relaxed mb-10 font-light"
+          className="text-white max-w-2xl leading-relaxed mb-10 font-normal"
           style={{
             fontSize: "clamp(14px, 1.5vw, 18px)",
             textShadow: "0 2px 10px rgba(0,0,0,0.5)",

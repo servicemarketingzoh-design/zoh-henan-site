@@ -1,24 +1,18 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Cormorant_Garamond, Montserrat } from 'next/font/google';
+import { Cormorant_Garamond, Montserrat, Lora, Playfair_Display, Outfit } from 'next/font/google';
 import '../globals.css';
 import Providers from './components/Providers';
+import FontPreview from './components/FontPreview';
 
-// Grands titres
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-heading',
-  display: 'swap',
-});
-
-// Textes courants
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-});
+// Polices disponibles. La combinaison active (titres / textes) est choisie dans globals.css
+// via l'attribut data-police (sélecteur d'aperçu). Seules les polices réellement affichées sont téléchargées.
+const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--f-cormorant', display: 'swap' });
+const montserrat = Montserrat({ subsets: ['latin'], variable: '--f-montserrat', display: 'swap' });
+const lora = Lora({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--f-lora', display: 'swap', preload: false });
+const playfair = Playfair_Display({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--f-playfair', display: 'swap', preload: false });
+const outfit = Outfit({ subsets: ['latin'], variable: '--f-outfit', display: 'swap', preload: false });
 
 const locales = ['fr', 'en'] as const;
 
@@ -103,7 +97,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${cormorant.variable} ${montserrat.variable}`}>
+    <html lang={locale} className={`${cormorant.variable} ${montserrat.variable} ${lora.variable} ${playfair.variable} ${outfit.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -120,6 +114,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <Providers>
             {children}
+            <FontPreview />
           </Providers>
         </NextIntlClientProvider>
       </body>

@@ -433,7 +433,7 @@ function CollectionViewer({
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   return (
-    <div className="fixed inset-0 z-40 bg-[#050d08] overflow-y-auto" onClick={onClose}>
+    <div className="zh-on-dark fixed inset-0 z-40 bg-[#050d08] overflow-y-auto" onClick={onClose}>
       {lightboxIdx !== null && (
         <Lightbox
           images={collection.images}
@@ -498,7 +498,7 @@ export default function GaleriePage() {
         <CollectionViewer collection={openCollection} onClose={() => setOpenCollection(null)} />
       )}
 
-      <main className="min-h-screen bg-[#050d08]">
+      <main className="zh-on-dark min-h-screen bg-[#050d08]">
 
         {/* ── HERO PLEIN ÉCRAN ──────────────────────────────────────── */}
         <section className="relative overflow-hidden" style={{ height: "100vh" }}>
@@ -508,13 +508,13 @@ export default function GaleriePage() {
             fill priority quality={90}
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/95" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/45 to-black/95" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
           <div className="absolute inset-0 opacity-[0.025]"
             style={{ backgroundImage: "repeating-linear-gradient(0deg,white 0,white 1px,transparent 0,transparent 100px),repeating-linear-gradient(90deg,white 0,white 1px,transparent 0,transparent 100px)" }} />
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pt-[70px]">
-            <p className="text-[#006c36] text-xs font-semibold tracking-[6px] uppercase mb-6">ZOH-HENAN Immobilier</p>
+            <p className="text-[#006c36] text-sm font-semibold tracking-[6px] uppercase mb-6" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.6)" }}>Zoh-Henan Immobilier</p>
             <h1
               className="text-white font-semibold leading-none mb-6 max-w-4xl"
               style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(50px,9vw,110px)", textShadow: "0 4px 60px rgba(0,0,0,0.6)" }}
@@ -522,7 +522,7 @@ export default function GaleriePage() {
               Notre Galerie
             </h1>
             <div className="w-16 h-[3px] bg-[#006c36] rounded mx-auto mb-8" />
-            <p className="text-white/60 text-base sm:text-lg max-w-lg leading-relaxed">
+            <p className="text-white/90 text-base sm:text-lg max-w-lg leading-relaxed">
               Chaque image raconte une vision, une ambition, un foyer.
             </p>
           </div>

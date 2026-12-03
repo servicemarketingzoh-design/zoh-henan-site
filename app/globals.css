@@ -1,6 +1,34 @@
 @import "tailwindcss";
 
-/* Polices définies via next/font/google dans [locale]/layout.tsx : --font-heading (Cormorant Garamond, grands titres) et --font-body (Montserrat, textes) */
+/* Polices (chargées dans [locale]/layout.tsx).
+   --font-heading : grands titres · --font-body : textes courants.
+   Combinaison par défaut : Cormorant Garamond + Montserrat.
+   Les autres combinaisons servent au sélecteur d'aperçu (FontPreview). */
+:root {
+  --font-heading: var(--f-cormorant);
+  --font-body: var(--f-montserrat);
+  /* Vert du logo, et sa version claire pour les textes posés sur photo / fond sombre */
+  --zh-green: #006c36;
+  --zh-mint: #9fdcb5;
+}
+html[data-police="lora"]     { --font-body: var(--f-lora); }
+html[data-police="playfair"] { --font-body: var(--f-playfair); }
+html[data-police="outfit"]   { --font-body: var(--f-outfit); }
+html[data-police="hier"]     { --font-heading: var(--f-playfair); --font-body: var(--f-outfit); }
+
+/* Option : petits sur-titres en italique (« Ce qui nous guide », « Notre portefeuille »…) */
+html[data-italique="1"] main p.uppercase {
+  font-family: var(--font-heading);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 1.35em;
+  font-weight: 500;
+}
+
+/* Sur photo ou fond sombre, le vert du logo devient sa version claire pour rester lisible */
+.zh-on-dark .text-\[\#006c36\] { color: var(--zh-mint); }
+.zh-on-dark .bg-\[\#006c36\].rounded:not(a):not(button) { background-color: var(--zh-mint); }
 
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-body); overflow-x: hidden; }
